@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ausencias · notreal.tv</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-primary:#ffffff;--bg-secondary:#f7f7f5;--bg-tertiary:#f0efeb;
+  --text-primary:#1a1a18;--text-secondary:#6b6b67;--text-tertiary:#9e9e99;
+  --border-light:rgba(0,0,0,0.10);--border-mid:rgba(0,0,0,0.18);
+  --accent:#534AB7;--accent-dark:#3C3489;--radius-md:8px;--radius-lg:12px;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg-primary:#1e1e1c;--bg-secondary:#282825;--bg-tertiary:#2e2e2b;
+  --text-primary:#f0efeb;--text-secondary:#a8a8a3;--text-tertiary:#6b6b67;
+  --border-light:rgba(255,255,255,0.08);--border-mid:rgba(255,255,255,0.15);
+}}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-size:14px;color:var(--text-primary);background:var(--bg-tertiary);min-height:100vh}
+.app{display:flex;flex-direction:column;min-height:100vh}
+
+/* LOGIN */
+.login-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:20px;padding:20px}
+.login-brand{text-align:center}
+.login-brand .brand-sub{font-size:13px;color:var(--text-secondary);margin-top:4px}
+.login-card{background:var(--bg-primary);border:0.5px solid var(--border-light);border-radius:var(--radius-lg);padding:32px 28px;width:100%;max-width:360px;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.login-card h2{font-size:17px;font-weight:600;margin-bottom:5px}
+.login-card p{font-size:13px;color:var(--text-secondary);margin-bottom:22px}
+.login-footer{font-size:12px;color:var(--text-tertiary);text-align:center;display:flex;align-items:center;justify-content:center;gap:5px;margin-top:14px;padding-top:14px;border-top:0.5px solid var(--border-light)}
+
+/* DROPDOWN */
+.custom-select-wrap{position:relative;margin-bottom:14px}
+.custom-select-btn{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:0.5px solid var(--border-mid);border-radius:var(--radius-md);cursor:pointer;background:var(--bg-primary);text-align:left;font-size:13px;color:var(--text-primary);transition:border-color 0.15s;font-family:inherit}
+.custom-select-btn:hover,.custom-select-btn.open{border-color:var(--accent)}
+.custom-select-btn.open{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.select-placeholder{color:var(--text-secondary);flex:1}
+.select-label{flex:1;font-weight:500}
+.select-chevron{margin-left:auto;font-size:15px;color:var(--text-secondary);transition:transform 0.2s}
+.select-chevron.open{transform:rotate(180deg)}
+.dropdown-list{position:absolute;top:100%;left:0;right:0;background:var(--bg-primary);border:0.5px solid var(--accent);border-top:none;border-bottom-left-radius:var(--radius-md);border-bottom-right-radius:var(--radius-md);z-index:100;max-height:260px;overflow-y:auto;display:none;box-shadow:0 4px 16px rgba(0,0,0,0.10)}
+.dropdown-list.open{display:block}
+.dropdown-search{padding:8px 10px;border-bottom:0.5px solid var(--border-light);position:sticky;top:0;background:var(--bg-primary)}
+.dropdown-search input{width:100%;padding:6px 9px;border:0.5px solid var(--border-mid);border-radius:var(--radius-md);font-size:12px;background:var(--bg-secondary);color:var(--text-primary);font-family:inherit}
+.dropdown-search input:focus{outline:none;border-color:var(--accent)}
+.dropdown-item{display:flex;align-items:center;gap:10px;padding:9px 12px;cursor:pointer;transition:background 0.1s}
+.dropdown-item:hover{background:var(--bg-secondary)}
+.dropdown-item.hidden{display:none}
+.no-results{padding:14px 12px;font-size:13px;color:var(--text-secondary);text-align:center}
+
+/* AVATARS & BADGES */
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0}
+.role-badge{font-size:10px;padding:2px 7px;border-radius:4px;font-weight:500;margin-left:auto;white-space:nowrap}
+.badge-rrhh{background:#EEEDFE;color:#3C3489}
+.badge-admin{background:#FCEBEB;color:#791F1F}
+.badge-hop{background:#FBE9FB;color:#6B1A6B}
+.badge-emp{background:#E6F1FB;color:#0C447C}
+.badge{font-size:11px;padding:3px 8px;border-radius:4px;font-weight:500;white-space:nowrap}
+.badge-pending{background:#FAEEDA;color:#633806}
+.badge-ok{background:#EAF3DE;color:#27500A}
+.badge-rej{background:#FCEBEB;color:#791F1F}
+
+/* BUTTONS */
+.btn-primary{width:100%;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-md);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;transition:background 0.15s}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-primary:disabled{opacity:0.4;cursor:not-allowed}
+.btn-sm{padding:7px 14px;border-radius:var(--radius-md);font-size:13px;cursor:pointer;font-weight:500;font-family:inherit;transition:all 0.15s;display:inline-flex;align-items:center;gap:6px}
+.btn-accent{background:var(--accent);color:#fff;border:none}
+.btn-accent:hover{background:var(--accent-dark)}
+.btn-ghost{background:transparent;border:0.5px solid var(--border-mid);color:var(--text-primary)}
+.btn-ghost:hover{background:var(--bg-secondary)}
+.btn-danger{background:#D85A30;color:#fff;border:none}
+.btn-danger:hover{background:#b84520}
+.btn-ok{background:#1D9E75;color:#fff;border:none;padding:5px 10px;border-radius:var(--radius-md);font-size:12px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:4px}
+.btn-rej{background:#D85A30;color:#fff;border:none;padding:5px 10px;border-radius:var(--radius-md);font-size:12px;cursor:pointer;font-family:inherit}
+
+/* TOPBAR */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:52px;border-bottom:0.5px solid var(--border-light);background:var(--bg-primary);position:sticky;top:0;z-index:50}
+.logo{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.nav{display:flex;gap:2px}
+.nav button{background:transparent;border:none;padding:6px 11px;border-radius:var(--radius-md);cursor:pointer;font-size:13px;color:var(--text-secondary);font-family:inherit;display:flex;align-items:center;gap:5px;transition:all 0.15s}
+.nav button:hover{background:var(--bg-secondary);color:var(--text-primary)}
+.nav button.active{background:var(--bg-secondary);color:var(--text-primary);font-weight:500}
+.nav button.admin-btn{color:#D85A30}
+.nav button.admin-btn.active{background:#FCEBEB;color:#791F1F}
+.user-chip{display:flex;align-items:center;gap:8px}
+.uname{font-size:13px;font-weight:500}
+.uemail{font-size:11px;color:var(--text-secondary)}
+.btn-logout{background:transparent;border:none;cursor:pointer;color:var(--text-secondary);font-size:16px;margin-left:4px;padding:4px;border-radius:6px;display:flex;align-items:center}
+.btn-logout:hover{background:var(--bg-secondary)}
+
+/* PAGES */
+#main-screen{display:none;flex-direction:column;flex:1}
+.page{display:none;padding:24px;max-width:960px;margin:0 auto;width:100%}
+.page.active{display:block}
+.section-title{font-size:15px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.divider{height:0.5px;background:var(--border-light);margin:20px 0}
+
+/* DIAS COUNTER */
+.dias-counter{display:flex;align-items:center;gap:10px;background:var(--bg-secondary);border-radius:var(--radius-md);padding:10px 14px;margin-bottom:16px;font-size:13px}
+.dias-bar-wrap{flex:1;height:6px;background:var(--border-light);border-radius:3px;overflow:hidden}
+.dias-bar{height:100%;border-radius:3px;transition:width 0.4s}
+
+/* METRICS */
+.cards-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:24px}
+.metric{background:var(--bg-secondary);border-radius:var(--radius-md);padding:16px;text-align:center}
+.metric .num{font-size:26px;font-weight:700}
+.metric .lbl{font-size:12px;color:var(--text-secondary);margin-top:3px}
+
+/* FORM */
+.req-form{background:var(--bg-primary);border:0.5px solid var(--border-light);border-radius:var(--radius-lg);padding:18px;margin-bottom:22px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:520px){.form-row{grid-template-columns:1fr}}
+.fi label{font-size:12px;color:var(--text-secondary);display:block;margin-bottom:5px;font-weight:500}
+.fi input,.fi select,.fi textarea{width:100%;padding:8px 10px;border:0.5px solid var(--border-mid);border-radius:var(--radius-md);font-size:13px;background:var(--bg-primary);color:var(--text-primary);font-family:inherit}
+.fi input:focus,.fi select:focus,.fi textarea:focus{outline:none;border-color:var(--accent)}
+
+/* EMAIL PREVIEW */
+.email-preview{background:var(--bg-secondary);border:0.5px solid var(--border-light);border-radius:var(--radius-md);padding:12px 14px;margin-bottom:12px;font-size:12px}
+.ep-header{font-size:11px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.ep-row{display:flex;gap:8px;margin-bottom:4px;color:var(--text-secondary)}
+.ep-row span{color:var(--text-primary)}
+.ep-body{margin-top:8px;padding-top:8px;border-top:0.5px solid var(--border-light);color:var(--text-secondary);line-height:1.6}
+
+/* REQ CARDS */
+.req-card{background:var(--bg-primary);border:0.5px solid var(--border-light);border-radius:var(--radius-md);padding:13px 15px;display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.req-info{flex:1;min-width:0}
+.req-info .rname{font-weight:600;font-size:13px}
+.req-info .rdates{font-size:12px;color:var(--text-secondary);margin-top:3px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.req-info .rnote{font-size:12px;color:var(--text-tertiary);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.req-info .remail-note{font-size:11px;color:var(--text-tertiary);margin-top:5px;padding-top:5px;border-top:0.5px solid var(--border-light);display:flex;align-items:center;gap:4px}
+.req-actions{display:flex;gap:6px;align-items:center;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.notice-cc{background:#E1F5EE;border:0.5px solid #5DCAA5;border-radius:var(--radius-md);padding:11px 15px;margin-bottom:18px;font-size:13px;color:#085041;display:flex;align-items:center;gap:8px}
+
+/* CALENDAR */
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-nav{display:flex;gap:6px}
+.cal-nav button{background:var(--bg-primary);border:0.5px solid var(--border-mid);border-radius:var(--radius-md);width:30px;height:30px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--text-primary);font-family:inherit}
+.cal-nav button:hover{background:var(--bg-secondary)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-day-name{text-align:center;font-size:11px;color:var(--text-secondary);padding:5px 0;font-weight:600}
+.cal-cell{min-height:64px;border:0.5px solid var(--border-light);border-radius:4px;padding:4px;background:var(--bg-primary);overflow:hidden}
+.cal-cell.other-month{opacity:0.30;background:var(--bg-secondary)}
+.cal-cell.today{border-color:var(--accent)}
+.cal-num{font-size:11px;font-weight:500;margin-bottom:2px}
+.cal-event{font-size:10px;padding:2px 4px;border-radius:3px;margin-bottom:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:flex;align-items:center;gap:3px;line-height:1.3}
+.cal-legend{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.cal-legend span{font-size:12px;display:flex;align-items:center;gap:5px}
+.legend-dot{width:10px;height:10px;border-radius:2px;display:inline-block;border:0.5px solid rgba(0,0,0,0.10)}
+.filter-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.filter-row select{padding:6px 10px;border:0.5px solid var(--border-mid);border-radius:var(--radius-md);font-size:12px;background:var(--bg-primary);color:var(--text-primary);font-family:inherit}
+.export-row{display:flex;gap:8px;margin:4px 0 12px;flex-wrap:wrap}
+.empty-state{text-align:center;padding:40px 20px;color:var(--text-secondary);font-size:13px}
+.empty-state i{font-size:32px;display:block;margin-bottom:10px;color:var(--text-tertiary)}
+
+/* ADMIN PANEL */
+.admin-tabs{display:flex;gap:4px;margin-bottom:20px;border-bottom:0.5px solid var(--border-light);padding-bottom:0}
+.admin-tab{padding:8px 16px;border:none;background:transparent;font-family:inherit;font-size:13px;cursor:pointer;color:var(--text-secondary);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.15s}
+.admin-tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500}
+.admin-tab:hover{color:var(--text-primary)}
+.admin-section{display:none}
+.admin-section.active{display:block}
+
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{text-align:left;padding:10px 12px;font-size:11px;font-weight:600;color:var(--text-secondary);border-bottom:0.5px solid var(--border-mid);text-transform:uppercase;letter-spacing:0.04em;background:var(--bg-secondary)}
+.data-table td{padding:10px 12px;border-bottom:0.5px solid var(--border-light);vertical-align:middle}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:var(--bg-secondary)}
+.table-wrap{background:var(--bg-primary);border:0.5px solid var(--border-light);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px}
+
+.tipo-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.2s}
+.modal-overlay.show{opacity:1;pointer-events:all}
+.modal-box{background:var(--bg-primary);border-radius:var(--radius-lg);padding:0;max-width:480px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,0.18);transform:scale(0.96);transition:transform 0.2s;max-height:90vh;overflow-y:auto}
+.modal-overlay.show .modal-box{transform:scale(1)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:0.5px solid var(--border-light)}
+.modal-header h3{font-size:15px;font-weight:600}
+.modal-body{padding:20px}
+.modal-footer{padding:14px 20px;border-top:0.5px solid var(--border-light);display:flex;justify-content:flex-end;gap:8px}
+.btn-icon{background:transparent;border:none;cursor:pointer;width:28px;height:28px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:16px}
+.btn-icon:hover{background:var(--bg-secondary)}
+
+/* POPUP */
+.popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.2s}
+.popup-overlay.show{opacity:1;pointer-events:all}
+.popup-box{background:var(--bg-primary);border-radius:var(--radius-lg);padding:28px;max-width:360px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,0.18);transform:scale(0.95);transition:transform 0.2s}
+.popup-overlay.show .popup-box{transform:scale(1)}
+.popup-icon{font-size:36px;text-align:center;margin-bottom:12px}
+.popup-title{font-size:16px;font-weight:700;text-align:center;margin-bottom:8px}
+.popup-body{font-size:13px;color:var(--text-secondary);text-align:center;line-height:1.6;margin-bottom:20px}
+.popup-actions{display:flex;justify-content:center;gap:10px}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:#1D9E75;color:#fff;padding:11px 17px;border-radius:var(--radius-md);font-size:13px;z-index:9999;opacity:0;transform:translateY(10px);transition:all 0.3s;pointer-events:none;max-width:320px;box-shadow:0 4px 16px rgba(0,0,0,0.15)}
+.toast.show{opacity:1;transform:translateY(0)}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border-mid);border-radius:3px}
+
+/* DIAS POR USUARIO TABLE */
+.dias-grid{display:grid;gap:8px}
+.dias-row{background:var(--bg-primary);border:0.5px solid var(--border-light);border-radius:var(--radius-md);padding:12px 14px;display:flex;align-items:center;gap:12px}
+.dias-row .user-info{flex:1;min-width:0}
+.dias-row .user-info .uname{font-weight:500;font-size:13px}
+.dias-row .user-info .uemail{font-size:11px;color:var(--text-secondary)}
+.dias-tipos{display:flex;gap:8px;flex-wrap:wrap}
+.dias-chip{display:flex;align-items:center;gap:6px;background:var(--bg-secondary);border-radius:var(--radius-md);padding:4px 8px;font-size:12px}
+.dias-chip input[type=number]{width:40px;padding:2px 4px;border:0.5px solid var(--border-mid);border-radius:4px;font-size:12px;text-align:center;background:var(--bg-primary);color:var(--text-primary);font-family:inherit}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<!-- LOGIN -->
+<div id="login-screen">
+<div class="login-wrap">
+  <div class="login-brand">
+    <img src="https://notreal.tv/wp-content/uploads/2021/05/LOGO-NR.svg" alt="notreal.tv" style="height:52px;margin-bottom:4px" onerror="this.style.display='none';document.getElementById('brand-fallback').style.display='flex'"/>
+    <div id="brand-fallback" style="display:none;font-size:22px;font-weight:700;align-items:center;justify-content:center;gap:8px"><i class="ti ti-calendar-event" style="color:#534AB7"></i> notreal.tv</div>
+    <div class="brand-sub">Gestión de ausencias</div>
+  </div>
+  <div class="login-card">
+    <h2>Bienvenid@</h2>
+    <p>Seleccioná tu nombre para ingresar</p>
+    <div class="custom-select-wrap" id="select-wrap">
+      <button class="custom-select-btn" id="select-btn" onclick="toggleDropdown()" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <div class="av" id="select-av" style="display:none;width:26px;height:26px;font-size:11px"></div>
+        <span class="select-placeholder" id="select-placeholder">Seleccioná tu nombre...</span>
+        <span class="select-label" id="select-label" style="display:none"></span>
+        <i class="ti ti-chevron-down select-chevron" id="select-chevron"></i>
+      </button>
+      <div class="dropdown-list" id="dropdown-list" role="listbox">
+        <div class="dropdown-search"><input type="text" id="search-input" placeholder="Buscar por nombre o mail..." oninput="filterUsers(this.value)" autocomplete="off"/></div>
+        <div id="dropdown-items"></div>
+        <div class="no-results" id="no-results" style="display:none">Sin resultados</div>
+      </div>
+    </div>
+    <button class="btn-primary" id="login-btn" onclick="doLogin()" disabled><i class="ti ti-login"></i> Ingresar</button>
+    <div class="login-footer"><i class="ti ti-send"></i> Enviá tu solicitud</div>
+    <div style="margin-top:10px;text-align:center">
+      <button onclick="resetStorage()" style="background:none;border:none;cursor:pointer;font-size:11px;color:var(--text-tertiary);text-decoration:underline;font-family:inherit">
+        ¿No aparece tu nombre? Actualizá la lista de usuarios
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MAIN -->
+<div id="main-screen">
+  <div class="topbar">
+    <div class="logo">
+      <img src="https://notreal.tv/wp-content/uploads/2021/05/LOGO-NR.svg" alt="notreal.tv" style="height:28px" onerror="this.outerHTML='<i class=\'ti ti-calendar-event\' style=\'color:#534AB7\'></i>'"/>
+      <span style="font-size:12px;color:var(--text-secondary);font-weight:400;margin-left:4px">Ausencias</span>
+    </div>
+    <div class="nav">
+      <button class="active" onclick="showPage('mis-ausencias',this)"><i class="ti ti-user"></i> <span>Mis ausencias</span></button>
+      <button onclick="showPage('calendario',this)"><i class="ti ti-calendar"></i> <span>Calendario</span></button>
+      <button id="btn-rrhh" onclick="showPage('rrhh',this)" style="display:none"><i class="ti ti-shield-check"></i> <span>Aprobaciones</span></button>
+      <button id="btn-hop" onclick="showPage('hop',this)" style="display:none;color:#6B1A6B"><i class="ti ti-clipboard-check"></i> <span>Preaprobaciones</span></button>
+      <button onclick="showPage('equipo',this)"><i class="ti ti-users"></i> <span>Equipo</span></button>
+      <button id="btn-admin" onclick="showPage('admin',this)" class="admin-btn" style="display:none"><i class="ti ti-settings"></i> <span>Admin</span></button>
+    </div>
+    <div class="user-chip">
+      <div class="av" id="top-avatar" style="width:30px;height:30px;font-size:11px"></div>
+      <div><div class="uname" id="top-name"></div><div class="uemail" id="top-email"></div></div>
+      <button class="btn-logout" onclick="logout()" title="Cerrar sesión"><i class="ti ti-logout"></i></button>
+    </div>
+  </div>
+
+  <!-- MIS AUSENCIAS -->
+  <div class="page active" id="page-mis-ausencias">
+    <div class="notice-cc" id="cc-notice" style="display:none"><i class="ti ti-mail-check" style="font-size:18px;flex-shrink:0"></i> Tu rol es <strong>observadora en copia</strong>. Recibís notificaciones pero no podés crear ausencias propias.</div>
+    <div id="form-section">
+      <div class="section-title"><i class="ti ti-plus-circle" style="color:#534AB7"></i> Nueva solicitud</div>
+      <div class="dias-counter" id="dias-counter" style="display:none">
+        <i class="ti ti-sun" style="font-size:16px;color:var(--accent)"></i>
+        <span style="font-weight:600" id="dias-used">0</span><span style="color:var(--text-secondary)" id="dias-label">/ 0 días usados este año</span>
+        <div class="dias-bar-wrap"><div class="dias-bar" id="dias-bar" style="width:0%;background:var(--accent)"></div></div>
+        <span style="font-size:12px;color:var(--text-secondary)" id="dias-rest">0 disponibles</span>
+      </div>
+      <div class="req-form">
+        <div class="form-row">
+          <div class="fi"><label>Tipo de ausencia</label><select id="tipo-ausencia" onchange="updatePreview();toggleHoraField();updateDiasCounter()"></select></div>
+          <div class="fi"><label>Fecha desde</label><input type="date" id="fecha-desde" onchange="updatePreview();updateDiasCounter()"/></div>
+        </div>
+        <div class="form-row">
+          <div class="fi"><label>Fecha hasta</label><input type="date" id="fecha-hasta" onchange="updatePreview();updateDiasCounter()"/></div>
+          <div class="fi" id="hora-field" style="display:none"><label>Hora del evento</label><input type="time" id="hora-evento" onchange="updatePreview()"/></div>
+        </div>
+        <div class="form-row" id="tz-row" style="display:none">
+          <div class="fi"><label>🌐 Zona horaria (Work from Abroad)</label><select id="tz-select" onchange="updatePreview();updateTZPreview()"></select></div>
+          <div class="fi" style="display:flex;align-items:flex-end"><div id="tz-preview" style="font-size:12px;color:var(--text-secondary);padding-bottom:10px"></div></div>
+        </div>
+        <div class="form-row">
+          <div class="fi" style="grid-column:1/-1"><label>Motivo (opcional)</label><input id="motivo" placeholder="Breve descripción" oninput="updatePreview()"/></div>
+        </div>
+        <div id="email-preview-section"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;flex-wrap:wrap;gap:8px">
+          <span style="font-size:11px;color:var(--text-secondary);display:flex;align-items:center;gap:4px"><i class="ti ti-mail" style="font-size:12px"></i> Notifica a eugenia@notreal.tv · CC producers@notreal.tv</span>
+          <div style="display:flex;gap:8px">
+            <button class="btn-sm btn-ghost" onclick="clearForm()">Cancelar</button>
+            <button class="btn-sm btn-accent" onclick="submitRequest()"><i class="ti ti-send"></i> Enviar solicitud</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-title"><i class="ti ti-list" style="color:#534AB7"></i> Mis solicitudes</div>
+    <div id="my-requests-list"></div>
+  </div>
+
+  <!-- CALENDARIO -->
+  <div class="page" id="page-calendario">
+    <div class="cal-header">
+      <div style="font-size:16px;font-weight:600" id="cal-month-label"></div>
+      <div class="cal-nav">
+        <button onclick="changeMonth(-1)"><i class="ti ti-chevron-left"></i></button>
+        <button onclick="changeMonth(1)"><i class="ti ti-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="filter-row">
+      <select id="cal-filter-estado" onchange="renderCalendar()">
+        <option value="">Todos los estados</option>
+        <option value="aprobado">Solo aprobados</option>
+        <option value="pendiente">Solo pendientes</option>
+      </select>
+      <select id="cal-filter-tipo" onchange="renderCalendar()"><option value="">Todos los tipos</option></select>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="cal-legend" id="cal-legend"></div>
+  </div>
+
+  <!-- PREAPROBACIONES HEAD OF PRODUCTION -->
+  <div class="page" id="page-hop">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+      <div class="section-title" style="margin-bottom:0"><i class="ti ti-clipboard-check" style="color:#6B1A6B"></i> Preaprobaciones — Head of Production</div>
+      <span class="badge badge-hop">Mechi Serrano</span>
+    </div>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px">Primer paso de aprobación. Las solicitudes preaprobadas pasan a revisión final de RRHH.</p>
+    <div class="cards-row" id="hop-metrics"></div>
+    <div class="section-title"><i class="ti ti-clock" style="color:#6B1A6B"></i> Esperando tu preaprobación</div>
+    <div id="hop-pending-list"></div>
+    <div class="divider"></div>
+    <div class="section-title"><i class="ti ti-history" style="color:#6B1A6B"></i> Historial</div>
+    <div class="filter-row">
+      <select id="hop-filter-estado" onchange="renderHOP()">
+        <option value="">Todos</option>
+        <option value="pendiente">Pendiente</option>
+        <option value="preaprobado">Preaprobado</option>
+        <option value="rechazado">Rechazado</option>
+      </select>
+    </div>
+    <div id="hop-all-list"></div>
+  </div>
+
+  <!-- APROBACIONES RRHH -->
+  <div class="page" id="page-rrhh">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+      <div class="section-title" style="margin-bottom:0"><i class="ti ti-shield-check" style="color:#534AB7"></i> Aprobación final — RRHH</div>
+      <span class="badge badge-rrhh">Eugenia García Montaldo</span>
+    </div>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px">Solo llegan solicitudes que ya pasaron por la preaprobación de la Head of Production.</p>
+    <div class="cards-row" id="rrhh-metrics"></div>
+    <div class="section-title"><i class="ti ti-clock-check" style="color:#534AB7"></i> Listas para aprobación final</div>
+    <div id="pending-list"></div>
+    <div class="divider"></div>
+    <div class="section-title"><i class="ti ti-history" style="color:#534AB7"></i> Historial completo</div>
+    <div class="filter-row">
+      <select id="rrhh-filter-estado" onchange="renderRRHH()">
+        <option value="">Todos los estados</option>
+        <option value="pendiente">Pendiente</option>
+        <option value="aprobado">Aprobado</option>
+        <option value="rechazado">Rechazado</option>
+      </select>
+    </div>
+    <div id="all-requests-list"></div>
+    <div class="divider"></div>
+    <div class="export-row">
+      <button class="btn-sm btn-ghost" onclick="exportCSV()"><i class="ti ti-table-export"></i> Exportar (.csv)</button>
+      <button class="btn-sm btn-ghost" onclick="exportICS()"><i class="ti ti-calendar-plus"></i> Exportar .ics (Google Calendar)</button>
+      <button class="btn-sm btn-ghost" onclick="exportGCalLink()" style="background:#E8F0FE;color:#1A73E8;border-color:#1A73E8"><i class="ti ti-brand-google"></i> Abrir en Google Calendar</button>
+    </div>
+    <div style="background:#E8F0FE;border:0.5px solid #1A73E8;border-radius:var(--radius-md);padding:12px 14px;font-size:12px;color:#1A73E8;margin-bottom:8px" id="gcal-instructions" style="display:none">
+      <strong>📅 Sincronización con Google Calendar "Viajes y OOO"</strong><br>
+      Descargá el .ics y en Google Calendar: <em>Configuración → Importar → seleccioná el calendario "Viajes y OOO"</em>.<br>
+      Para sincronización automática en tiempo real, activala desde Admin → Tipos de ausencia → ☑ Sincronizar con GCal.
+    </div>
+  </div>
+
+  <!-- EQUIPO -->
+  <div class="page" id="page-equipo">
+    <div class="section-title"><i class="ti ti-users" style="color:#534AB7"></i> Estado del equipo hoy</div>
+    <div id="team-list"></div>
+    <div class="divider"></div>
+    <div class="export-row">
+      <button class="btn-sm btn-ghost" onclick="exportCSV()"><i class="ti ti-table-export"></i> Exportar (.csv)</button>
+      <button class="btn-sm btn-ghost" onclick="exportICS()"><i class="ti ti-calendar-plus"></i> Exportar Google Calendar (.ics)</button>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="page" id="page-admin">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+      <div class="section-title" style="margin-bottom:0"><i class="ti ti-settings" style="color:#D85A30"></i> Panel de administración</div>
+      <span class="badge badge-admin" style="font-size:11px">Solo admins</span>
+    </div>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px">Gestión de usuarios, tipos de ausencia y límites de días.</p>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab('usuarios',this)"><i class="ti ti-users"></i> Usuarios</button>
+      <button class="admin-tab" onclick="switchAdminTab('tipos',this)"><i class="ti ti-tag"></i> Tipos de ausencia</button>
+      <button class="admin-tab" onclick="switchAdminTab('dias',this)"><i class="ti ti-calendar-stats"></i> Días por usuario</button>
+      <button class="admin-tab" onclick="switchAdminTab('roles',this)"><i class="ti ti-id-badge"></i> Roles</button>
+    </div>
+
+    <!-- TAB: USUARIOS -->
+    <div class="admin-section active" id="admin-usuarios">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
+        <button class="btn-sm btn-accent" onclick="openUserModal(null)"><i class="ti ti-user-plus"></i> Nuevo usuario</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="users-table">
+          <thead><tr><th>Usuario</th><th>Email</th><th>Cargo</th><th>País</th><th>Rol</th><th style="width:80px"></th></tr></thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB: TIPOS DE AUSENCIA -->
+    <div class="admin-section" id="admin-tipos">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
+        <button class="btn-sm btn-accent" onclick="openTipoModal(null)"><i class="ti ti-plus"></i> Nuevo tipo</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="tipos-table">
+          <thead><tr><th>Icono</th><th>Nombre</th><th>Días máx.</th><th>Hora</th><th>Timezone</th><th>GCal</th><th>Color</th><th style="width:80px"></th></tr></thead>
+          <tbody id="tipos-tbody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--text-tertiary)">* Los días máximos globales se pueden sobreescribir por usuario en la pestaña "Días por usuario".</p>
+    </div>
+
+    <!-- TAB: DÍAS POR USUARIO -->
+    <div class="admin-section" id="admin-dias">
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">Podés personalizar el límite de días por tipo de ausencia para cada usuario. Dejá en blanco para usar el límite global del tipo.</p>
+      <div class="dias-grid" id="dias-por-usuario"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:16px">
+        <button class="btn-sm btn-accent" onclick="saveDiasConfig()"><i class="ti ti-device-floppy"></i> Guardar cambios</button>
+      </div>
+    </div>
+
+    <!-- TAB: ROLES -->
+    <div class="admin-section" id="admin-roles">
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">Definí los roles disponibles en la plataforma. Los roles controlan qué panel ve cada usuario.</p>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
+        <button class="btn-sm btn-accent" onclick="openRolModal(null)"><i class="ti ti-plus"></i> Nuevo rol</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>ID</th><th>Etiqueta</th><th>Badge</th><th>Permisos</th><th style="width:80px"></th></tr></thead>
+          <tbody id="roles-tbody"></tbody>
+        </table>
+      </div>
+      <div style="background:#FAEEDA;border:0.5px solid #EF9F27;border-radius:var(--radius-md);padding:10px 14px;font-size:12px;color:#633806;margin-top:8px">
+        <i class="ti ti-alert-triangle"></i> Los roles <strong>admin</strong>, <strong>rrhh</strong> y <strong>hop</strong> son del sistema — podés editar su etiqueta pero no eliminarlos.
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL ROL -->
+<div class="modal-overlay" id="modal-rol">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modal-rol-title">Nuevo rol</h3>
+      <button class="btn-icon" onclick="closeModal('modal-rol')"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="fi"><label>ID único *</label><input id="r-id" placeholder="coordinador"/></div>
+        <div class="fi"><label>Etiqueta *</label><input id="r-label" placeholder="Coordinador"/></div>
+      </div>
+      <div class="fi" style="margin-bottom:12px"><label>Color del badge</label>
+        <select id="r-badge">
+          <option value="badge-emp">Azul (Production / Creative)</option>
+          <option value="badge-rrhh">Violeta (ECD / COO)</option>
+          <option value="badge-hop">Púrpura (Head of Production)</option>
+          <option value="badge-admin">Rojo (RRHH, Admin)</option>
+          <option value="badge-ok">Verde</option>
+          <option value="badge-pending">Naranja</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sm btn-ghost" onclick="closeModal('modal-rol')">Cancelar</button>
+      <button class="btn-sm btn-accent" onclick="saveRol()"><i class="ti ti-device-floppy"></i> Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL USUARIO -->
+<div class="modal-overlay" id="modal-user">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modal-user-title">Nuevo usuario</h3>
+      <button class="btn-icon" onclick="closeModal('modal-user')"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="fi"><label>Nombre completo *</label><input id="u-name" placeholder="Nombre Apellido"/></div>
+        <div class="fi"><label>Email *</label><input id="u-email" type="email" placeholder="nombre@notreal.tv"/></div>
+      </div>
+      <div class="form-row">
+        <div class="fi"><label>Cargo</label><input id="u-job" placeholder="Director, Producer..."/></div>
+        <div class="fi"><label>País</label>
+          <select id="u-location">
+            <option value="Argentina">🇦🇷 Argentina</option>
+            <option value="España">🇪🇸 España</option>
+            <option value="Alemania">🇩🇪 Alemania</option>
+            <option value="Portugal">🇵🇹 Portugal</option>
+            <option value="Otro">🌍 Otro</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="fi"><label>Rol</label>
+          <select id="u-role"></select>
+        </div>
+        <div class="fi"><label>ID único</label><input id="u-id" placeholder="minusculas-sin-espacios"/></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sm btn-ghost" onclick="closeModal('modal-user')">Cancelar</button>
+      <button class="btn-sm btn-accent" onclick="saveUser()"><i class="ti ti-device-floppy"></i> Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL TIPO DE AUSENCIA -->
+<div class="modal-overlay" id="modal-tipo">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modal-tipo-title">Nuevo tipo de ausencia</h3>
+      <button class="btn-icon" onclick="closeModal('modal-tipo')"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="fi"><label>Nombre *</label><input id="t-name" placeholder="Vacaciones, Trámites..."/></div>
+        <div class="fi"><label>Icono (emoji)</label><input id="t-icon" placeholder="🌴" maxlength="4" style="font-size:20px;text-align:center"/></div>
+      </div>
+      <div class="form-row">
+        <div class="fi"><label>Color de fondo</label><input id="t-bg" type="color" value="#EEEDFE" style="height:40px;cursor:pointer"/></div>
+        <div class="fi"><label>Color de texto</label><input id="t-fg" type="color" value="#3C3489" style="height:40px;cursor:pointer"/></div>
+      </div>
+      <div class="form-row">
+        <div class="fi"><label>Días máximos por año (global, 0 = sin límite)</label><input id="t-maxdias" type="number" min="0" max="365" placeholder="0"/></div>
+        <div class="fi"><label>Opciones</label>
+          <div style="display:flex;flex-direction:column;gap:8px;padding-top:6px">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px">
+              <input type="checkbox" id="t-requiere-hora" style="width:15px;height:15px;cursor:pointer"/> ⏰ Requiere hora
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px">
+              <input type="checkbox" id="t-requiere-tz" style="width:15px;height:15px;cursor:pointer"/> 🌐 Requiere zona horaria
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px">
+              <input type="checkbox" id="t-sync-gcal" style="width:15px;height:15px;cursor:pointer"/> 📅 Sincronizar con Google Calendar "Viajes y OOO"
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="fi"><label>ID único (clave interna)</label><input id="t-id" placeholder="vacaciones, tramites..."/></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sm btn-ghost" onclick="closeModal('modal-tipo')">Cancelar</button>
+      <button class="btn-sm btn-accent" onclick="saveTipo()"><i class="ti ti-device-floppy"></i> Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP DÍAS -->
+<div class="popup-overlay" id="popup-dias">
+  <div class="popup-box">
+    <div class="popup-icon">⚠️</div>
+    <div class="popup-title">Excede la cantidad de días</div>
+    <div class="popup-body" id="popup-dias-body"></div>
+    <div class="popup-actions">
+      <button class="btn-sm btn-ghost" onclick="closePopup('popup-dias')">Cancelar</button>
+      <button class="btn-sm btn-accent" onclick="submitForce()">Enviar igual</button>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP CONFIRMAR BORRADO -->
+<div class="popup-overlay" id="popup-delete">
+  <div class="popup-box">
+    <div class="popup-icon">🗑️</div>
+    <div class="popup-title" id="popup-delete-title">¿Eliminar?</div>
+    <div class="popup-body" id="popup-delete-body"></div>
+    <div class="popup-actions">
+      <button class="btn-sm btn-ghost" onclick="closePopup('popup-delete')">Cancelar</button>
+      <button class="btn-sm btn-danger" id="popup-delete-confirm">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==========================================================
+// DEFAULTS — se sobreescriben con los valores guardados
+// ==========================================================
+const DEFAULT_TIPOS=[
+  {id:'vacaciones', name:'Vacaciones',          icon:'\uD83C\uDF34', bg:'#EEEDFE', fg:'#3C3489', maxDias:14, requiereHora:false, requiereTZ:false},
+  {id:'medico',     name:'Salud', icon:'\uD83D\uDC8A', bg:'#E1F5EE', fg:'#085041', maxDias:5,  requiereHora:false, requiereTZ:false},
+  {id:'tarde',      name:'Llegada tarde',        icon:'\u23F0', bg:'#FAEEDA', fg:'#633806', maxDias:0,  requiereHora:true,  requiereTZ:false},
+  {id:'viaje',      name:'Viaje (vuelo/tren)',   icon:'\u2708', bg:'#FAEEDA', fg:'#633806', maxDias:0,  requiereHora:true,  requiereTZ:false},
+  {id:'personal',   name:'Personal',             icon:'\uD83D\uDCCB', bg:'#E6F1FB', fg:'#0C447C', maxDias:3,  requiereHora:false, requiereTZ:false},
+  {id:'tramites',   name:'Trámites',             icon:'\uD83D\uDCC4', bg:'#F1EFE8', fg:'#5F5E5A', maxDias:2,  requiereHora:false, requiereTZ:false},
+  {id:'wfa',        name:'Work from Abroad',     icon:'\uD83C\uDF0D', bg:'#E6F6FB', fg:'#0B4F6C', maxDias:0,  requiereHora:false, requiereTZ:true},
+];
+const DEFAULT_USERS=[
+  {id:'valeria',  name:'Valeria Moreiro',         email:'valeria@notreal.tv',  role:'ecd', jobTitle:'ECD, Partner',                              location:'España'},
+  {id:'milton',   name:'Milton Gonzalez',          email:'milton@notreal.tv',   role:'ecd', jobTitle:'ECD, Partner',                              location:'España'},
+  {id:'roberto',  name:'Roberto Connolly',         email:'roberto@notreal.tv',  role:'coo', jobTitle:'COO, Lead EP, Partner',                     location:'Argentina'},
+  {id:'eugenia',  name:'Eugenia García Montaldo',  email:'eugenia@notreal.tv',  role:'rrhh',     jobTitle:'Admin, RRHH, Partner',                      location:'Argentina'},
+  {id:'lari',     name:'Lari Miranda',             email:'lari@notreal.tv',     role:'production', jobTitle:'EP, Newbiz',                                location:'Alemania'},
+  {id:'mserrano', name:'Mechi Serrano',            email:'mserrano@notreal.tv', role:'hop', jobTitle:'Head of Production',                        location:'España'},
+  {id:'mechi',    name:'Mechi Ginzo',              email:'mechi@notreal.tv',    role:'creative', jobTitle:'Creative Director',                         location:'Argentina'},
+  {id:'lu',       name:'Luján Borzi',              email:'lu@notreal.tv',       role:'creative', jobTitle:'Art Director, Creative Lead',                location:'España'},
+  {id:'maca',     name:'Maca Mosquera',            email:'maca@notreal.tv',     role:'creative', jobTitle:'Anim Director, Creative Lead',               location:'España'},
+  {id:'nico',     name:'Nico Martinetti',          email:'nico@notreal.tv',     role:'creative', jobTitle:'Art Director',                               location:'Argentina'},
+  {id:'alex',     name:'Alex Mellado',             email:'alex@notreal.tv',     role:'creative', jobTitle:'Lead Animator',                              location:'España'},
+  {id:'martin',   name:'Martín Orza',              email:'martin@notreal.tv',   role:'production', jobTitle:'Creative Project Manager',                   location:'Argentina'},
+  {id:'naty',     name:'Naty Lara',                email:'naty@notreal.tv',     role:'production', jobTitle:'Creative Project Manager, Creative Lead',    location:'España'},
+  {id:'vitor',    name:'Vitor Teixeira',           email:'vitor@notreal.tv',    role:'creative', jobTitle:'3D Designer, AI Specialist, Technical Lead', location:'Portugal'},
+  {id:'flor',     name:'Florencia Tasso',          email:'flor@notreal.tv',     role:'creative', jobTitle:'3D Designer',                               location:'Argentina'},
+  {id:'julie',    name:'Julie Maubé',              email:'julie@notreal.tv',    role:'creative', jobTitle:'2D/3D Animator',                            location:'España'},
+  {id:'eva',      name:'Eva Amuchastegui',         email:'eva@notreal.tv',      role:'production', jobTitle:'Producer',                                  location:'Argentina'},
+  {id:'eugenia',  name:'Eugenia García Montaldo',  email:'eugenia@notreal.tv',  role:'rrhh',    jobTitle:'Admin, RRHH, Partner',                      location:'Argentina'},
+];
+
+// Fix: remove duplicate eugenia — admin + rrhh merged
+const DEFAULT_USERS_CLEAN=[
+  {id:'valeria',  name:'Valeria Moreiro',         email:'valeria@notreal.tv',  role:'ecd', jobTitle:'ECD, Partner',                              location:'España'},
+  {id:'milton',   name:'Milton Gonzalez',          email:'milton@notreal.tv',   role:'ecd', jobTitle:'ECD, Partner',                              location:'España'},
+  {id:'roberto',  name:'Roberto Connolly',         email:'roberto@notreal.tv',  role:'coo', jobTitle:'COO, Lead EP, Partner',                     location:'Argentina'},
+  {id:'eugenia',  name:'Eugenia García Montaldo',  email:'eugenia@notreal.tv',  role:'rrhh',    jobTitle:'Admin, RRHH, Partner',                      location:'Argentina'},
+  {id:'lari',     name:'Lari Miranda',             email:'lari@notreal.tv',     role:'production', jobTitle:'EP, Newbiz',                                location:'Alemania'},
+  {id:'mserrano', name:'Mechi Serrano',            email:'mserrano@notreal.tv', role:'hop', jobTitle:'Head of Production',                        location:'España'},
+  {id:'mechi',    name:'Mechi Ginzo',              email:'mechi@notreal.tv',    role:'creative', jobTitle:'Creative Director',                         location:'Argentina'},
+  {id:'lu',       name:'Luján Borzi',              email:'lu@notreal.tv',       role:'creative', jobTitle:'Art Director, Creative Lead',                location:'España'},
+  {id:'maca',     name:'Maca Mosquera',            email:'maca@notreal.tv',     role:'creative', jobTitle:'Anim Director, Creative Lead',               location:'España'},
+  {id:'nico',     name:'Nico Martinetti',          email:'nico@notreal.tv',     role:'creative', jobTitle:'Art Director',                               location:'Argentina'},
+  {id:'alex',     name:'Alex Mellado',             email:'alex@notreal.tv',     role:'creative', jobTitle:'Lead Animator',                              location:'España'},
+  {id:'martin',   name:'Martín Orza',              email:'martin@notreal.tv',   role:'production', jobTitle:'Creative Project Manager',                   location:'Argentina'},
+  {id:'naty',     name:'Naty Lara',                email:'naty@notreal.tv',     role:'production', jobTitle:'Creative Project Manager, Creative Lead',    location:'España'},
+  {id:'vitor',    name:'Vitor Teixeira',           email:'vitor@notreal.tv',    role:'creative', jobTitle:'3D Designer, AI Specialist, Technical Lead', location:'Portugal'},
+  {id:'flor',     name:'Florencia Tasso',          email:'flor@notreal.tv',     role:'creative', jobTitle:'3D Designer',                               location:'Argentina'},
+  {id:'julie',    name:'Julie Maubé',              email:'julie@notreal.tv',    role:'creative', jobTitle:'2D/3D Animator',                            location:'España'},
+  {id:'eva',      name:'Eva Amuchastegui',         email:'eva@notreal.tv',      role:'production', jobTitle:'Producer',                                  location:'Argentina'},
+];
+
+const AV_PALETTES=[
+  {bg:'#EEEDFE',fg:'#3C3489'},{bg:'#E1F5EE',fg:'#085041'},{bg:'#FAEEDA',fg:'#633806'},
+  {bg:'#E6F1FB',fg:'#0C447C'},{bg:'#FAECE7',fg:'#712B13'},{bg:'#FBEAF0',fg:'#72243E'},
+  {bg:'#EAF3DE',fg:'#27500A'},{bg:'#F1EFE8',fg:'#5F5E5A'}
+];
+const DEFAULT_ROLES=[
+  {id:'production', label:'Production Team',   badge:'badge-emp'},
+  {id:'creative',   label:'Creative Team',     badge:'badge-emp'},
+  {id:'ecd',        label:'ECD',               badge:'badge-rrhh'},
+  {id:'hop',        label:'Head of Production',badge:'badge-hop'},
+  {id:'rrhh',       label:'RRHH, Admin',       badge:'badge-admin'},
+  {id:'coo',        label:'COO',               badge:'badge-rrhh'},
+];
+function getRoles(){try{const d=localStorage.getItem('ausencias_roles_v1');return d?JSON.parse(d):DEFAULT_ROLES;}catch{return DEFAULT_ROLES;}}
+function saveRoles(d){try{localStorage.setItem('ausencias_roles_v1',JSON.stringify(d));}catch{}}
+function getRoleLabel(roleId){return getRoles().find(r=>r.id===roleId)?.label||roleId;}
+function getRoleBadge(roleId){return getRoles().find(r=>r.id===roleId)?.badge||'badge-emp';}
+const ROLE_LABELS={production:'Production Team',creative:'Creative Team',ecd:'ECD',hop:'Head of Production',rrhh:'RRHH, Admin',coo:'COO'};
+const ROLE_BADGE={production:'badge-emp',creative:'badge-emp',ecd:'badge-rrhh',hop:'badge-hop',rrhh:'badge-admin',coo:'badge-rrhh'};
+const LOC_FLAG={España:'\uD83C\uDDEA\uD83C\uDDF8',Argentina:'\uD83C\uDDE6\uD83C\uDDF7',Alemania:'\uD83C\uDDE9\uD83C\uDDEA',Portugal:'\uD83C\uDDF5\uD83C\uDDF9'};
+
+// ==========================================================
+// STORAGE
+// ==========================================================
+const DB={
+  requests:'ausencias_notreal_v2',
+  users:'ausencias_users_v1',
+  tipos:'ausencias_tipos_v1',
+  diasConfig:'ausencias_dias_v1',
+};
+function loadR(){try{const d=localStorage.getItem(DB.requests);return d?JSON.parse(d):[];}catch{return[];}}
+function saveR(d){try{localStorage.setItem(DB.requests,JSON.stringify(d));}catch{}}
+function loadUsers(){try{const d=localStorage.getItem(DB.users);return d?JSON.parse(d):DEFAULT_USERS_CLEAN;}catch{return DEFAULT_USERS_CLEAN;}}
+function saveUsers(d){try{localStorage.setItem(DB.users,JSON.stringify(d));}catch{}}
+function loadTipos(){try{const d=localStorage.getItem(DB.tipos);return d?JSON.parse(d):DEFAULT_TIPOS;}catch{return DEFAULT_TIPOS;}}
+function saveTipos(d){try{localStorage.setItem(DB.tipos,JSON.stringify(d));}catch{}}
+function loadDiasConfig(){try{const d=localStorage.getItem(DB.diasConfig);return d?JSON.parse(d):{};}catch{return{};}}
+function saveDiasConfigData(d){try{localStorage.setItem(DB.diasConfig,JSON.stringify(d));}catch{}}
+
+// ==========================================================
+// HELPERS
+// ==========================================================
+let currentUser=null,selectedUserId=null;
+let calYear=new Date().getFullYear(),calMonth=new Date().getMonth();
+let pendingSubmitData=null,editingUserId=null,editingTipoId=null;
+
+function getUsers(){return loadUsers();}
+function getTipos(){return loadTipos();}
+function getTipo(id){return getTipos().find(t=>t.id===id)||{id,name:id,icon:'\uD83D\uDCCB',bg:'#E6F1FB',fg:'#0C447C',maxDias:0,requiereHora:false};}
+function getPalette(uid){const users=getUsers();const i=users.findIndex(u=>u.id===uid);return AV_PALETTES[Math.max(0,i)%AV_PALETTES.length];}
+function getAv(name){return(name||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);}
+function countDias(desde,hasta){return Math.max(1,Math.ceil((new Date(hasta)-new Date(desde))/86400000)+1);}
+function formatDate(d){
+  if(!d)return'';const[y,m,day]=d.split('-');
+  const months=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  return`${parseInt(day)} ${months[parseInt(m)-1]} ${y}`;
+}
+function toast(msg,color='#1D9E75'){
+  const t=document.getElementById('toast');t.textContent=msg;t.style.background=color;
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3400);
+}
+function openPopup(id){document.getElementById(id).classList.add('show');}
+function closePopup(id){document.getElementById(id).classList.remove('show');}
+function openModal(id){document.getElementById(id).classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+
+function getMaxDiasForUser(userId,tipoId){
+  const cfg=loadDiasConfig();
+  const key=`${userId}__${tipoId}`;
+  if(cfg[key]!==undefined&&cfg[key]!==''&&cfg[key]!==null)return parseInt(cfg[key]);
+  const tipo=getTipo(tipoId);
+  return tipo.maxDias||0;
+}
+function getDiasUsados(uid,tipoId,excludeId){
+  const anio=new Date().getFullYear();
+  return loadR()
+    .filter(r=>r.userId===uid&&r.tipo===tipoId&&r.estado!=='rechazado'&&r.id!==excludeId&&r.desde?.startsWith(anio))
+    .reduce((acc,r)=>acc+countDias(r.desde,r.hasta),0);
+}
+
+// ==========================================================
+// DROPDOWN LOGIN
+// ==========================================================
+function buildDropdownItems(){
+  const users=getUsers();
+  const container=document.getElementById('dropdown-items');
+  container.innerHTML=users.map(u=>{
+    const p=getPalette(u.id);
+    const flag=LOC_FLAG[u.location]||'\uD83C\uDF0D';
+    return`<div class="dropdown-item" data-id="${u.id}" onclick="selectUser('${u.id}')">
+      <div class="av" style="background:${p.bg};color:${p.fg};width:30px;height:30px;font-size:11px">${getAv(u.name)}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:600;font-size:13px">${u.name}</div>
+        <div style="font-size:11px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${u.jobTitle||''} · ${flag} ${u.location||''}</div>
+      </div>
+      <span class="role-badge ${ROLE_BADGE[u.role]||'badge-emp'}">${ROLE_LABELS[u.role]||'Empleado'}</span>
+    </div>`;
+  }).join('');
+}
+function toggleDropdown(){
+  const list=document.getElementById('dropdown-list'),chev=document.getElementById('select-chevron'),btn=document.getElementById('select-btn');
+  const open=list.classList.contains('open');
+  list.classList.toggle('open',!open);chev.classList.toggle('open',!open);btn.classList.toggle('open',!open);
+  btn.setAttribute('aria-expanded',String(!open));
+  if(!open)setTimeout(()=>document.getElementById('search-input').focus(),60);
+}
+function filterUsers(q){
+  const items=document.querySelectorAll('.dropdown-item'),low=q.toLowerCase();let v=0;
+  items.forEach(item=>{const u=getUsers().find(x=>x.id===item.dataset.id);
+    const m=!q||(u.name.toLowerCase().includes(low)||u.email.toLowerCase().includes(low));
+    item.classList.toggle('hidden',!m);if(m)v++;});
+  document.getElementById('no-results').style.display=v===0?'block':'none';
+}
+function selectUser(uid){
+  selectedUserId=uid;const u=getUsers().find(x=>x.id===uid);const p=getPalette(uid);
+  const av=document.getElementById('select-av');
+  av.style.cssText=`display:flex;width:26px;height:26px;font-size:11px;background:${p.bg};color:${p.fg}`;av.textContent=getAv(u.name);
+  document.getElementById('select-placeholder').style.display='none';
+  const lbl=document.getElementById('select-label');lbl.style.display='block';lbl.textContent=u.name+' · '+u.email;
+  ['dropdown-list','select-chevron','select-btn'].forEach(id=>{const el=document.getElementById(id);el.classList.remove('open');if(id==='select-btn')el.setAttribute('aria-expanded','false');});
+  document.getElementById('login-btn').disabled=false;
+  document.getElementById('search-input').value='';filterUsers('');
+}
+document.addEventListener('click',e=>{
+  const wrap=document.getElementById('select-wrap');
+  if(wrap&&!wrap.contains(e.target))['dropdown-list','select-chevron','select-btn'].forEach(id=>{const el=document.getElementById(id);if(el){el.classList.remove('open');if(id==='select-btn')el.setAttribute('aria-expanded','false');}});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')['dropdown-list','select-chevron','select-btn'].forEach(id=>document.getElementById(id)?.classList.remove('open'));});
+
+function doLogin(){if(!selectedUserId)return;currentUser=getUsers().find(u=>u.id===selectedUserId);enterApp();}
+function enterApp(){
+  document.getElementById('login-screen').style.display='none';
+  const ms=document.getElementById('main-screen');ms.style.display='flex';ms.style.flexDirection='column';ms.style.flex='1';
+  const p=getPalette(currentUser.id),av=document.getElementById('top-avatar');
+  av.textContent=getAv(currentUser.name);av.style.background=p.bg;av.style.color=p.fg;
+  document.getElementById('top-name').textContent=currentUser.name;
+  document.getElementById('top-email').textContent=currentUser.email;
+  document.getElementById('btn-rrhh').style.display=(currentUser.role==='rrhh')?'flex':'none';
+  document.getElementById('btn-hop').style.display=(currentUser.role==='hop')?'flex':'none';
+  document.getElementById('btn-admin').style.display=(currentUser.role==='rrhh')?'flex':'none';
+  document.getElementById('cc-notice').style.display=currentUser.role==='cc'?'flex':'none';
+  document.getElementById('form-section').style.display=currentUser.role==='cc'?'none':'block';
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('fecha-desde').value=today;document.getElementById('fecha-hasta').value=today;
+  buildTipoSelect();
+  showPage('mis-ausencias',document.querySelector('.nav button'));
+  renderMyRequests();updateDiasCounter();updatePreview();
+}
+function logout(){
+  currentUser=null;selectedUserId=null;
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('main-screen').style.display='none';
+  document.getElementById('select-placeholder').style.display='block';
+  document.getElementById('select-label').style.display='none';
+  document.getElementById('select-av').style.display='none';
+  document.getElementById('login-btn').disabled=true;
+  document.querySelectorAll('.nav button').forEach((b,i)=>b.classList.toggle('active',i===0));
+  document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('active',i===0));
+}
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  if(id==='calendario'){buildCalFiltroTipo();renderCalendar();}
+  else if(id==='rrhh')renderRRHH();
+  else if(id==='hop')renderHOP();
+  else if(id==='equipo')renderTeam();
+  else if(id==='admin')renderAdmin();
+  else if(id==='mis-ausencias'){renderMyRequests();updateDiasCounter();}
+}
+
+// ==========================================================
+// TIPO SELECT DINÁMICO
+// ==========================================================
+function buildTipoSelect(){
+  const sel=document.getElementById('tipo-ausencia');
+  sel.innerHTML=getTipos().map(t=>`<option value="${t.id}">${t.icon} ${t.name}</option>`).join('');
+}
+function buildCalFiltroTipo(){
+  const sel=document.getElementById('cal-filter-tipo');
+  sel.innerHTML='<option value="">Todos los tipos</option>'+getTipos().map(t=>`<option value="${t.id}">${t.icon} ${t.name}</option>`).join('');
+}
+
+// ==========================================================
+// FORM
+// ==========================================================
+// ── TIMEZONES ──
+const TIMEZONES=[
+  {value:'America/Argentina/Buenos_Aires', label:'\uD83C\uDDE6\uD83C\uDDF7 Buenos Aires (ART, UTC-3)'},
+  {value:'Europe/Madrid',                  label:'\uD83C\uDDEA\uD83C\uDDF8 Madrid (CET/CEST, UTC+1/+2)'},
+  {value:'Europe/Berlin',                  label:'\uD83C\uDDE9\uD83C\uDDEA Berlín (CET/CEST, UTC+1/+2)'},
+  {value:'Europe/Lisbon',                  label:'\uD83C\uDDF5\uD83C\uDDF9 Lisboa (WET/WEST, UTC+0/+1)'},
+  {value:'Europe/London',                  label:'\uD83C\uDDEC\uD83C\uDDE7 Londres (GMT/BST, UTC+0/+1)'},
+  {value:'America/New_York',               label:'\uD83C\uDDFA\uD83C\uDDF8 Nueva York (ET, UTC-5/-4)'},
+  {value:'America/Los_Angeles',            label:'\uD83C\uDDFA\uD83C\uDDF8 Los Ángeles (PT, UTC-8/-7)'},
+  {value:'America/Mexico_City',            label:'\uD83C\uDDF2\uD83C\uDDFD Ciudad de México (CT, UTC-6/-5)'},
+  {value:'America/Sao_Paulo',              label:'\uD83C\uDDE7\uD83C\uDDF7 São Paulo (BRT, UTC-3)'},
+  {value:'Europe/Paris',                   label:'\uD83C\uDDEB\uD83C\uDDF7 París (CET/CEST, UTC+1/+2)'},
+  {value:'Europe/Amsterdam',               label:'\uD83C\uDDF3\uD83C\uDDF1 Ámsterdam (CET/CEST, UTC+1/+2)'},
+  {value:'Asia/Tokyo',                     label:'\uD83C\uDDEF\uD83C\uDDF5 Tokio (JST, UTC+9)'},
+  {value:'Asia/Dubai',                     label:'\uD83C\uDDE6\uD83C\uDDEA Dubai (GST, UTC+4)'},
+  {value:'Australia/Sydney',               label:'\uD83C\uDDE6\uD83C\uDDFA Sídney (AEST, UTC+10/+11)'},
+  {value:'UTC',                            label:'\uD83C\uDF10 UTC (Coordinado Universal)'},
+];
+function buildTZSelect(selectId, selectedVal){
+  const sel=document.getElementById(selectId);
+  if(!sel)return;
+  sel.innerHTML=TIMEZONES.map(tz=>`<option value="${tz.value}"${tz.value===selectedVal?' selected':''}>${tz.label}</option>`).join('');
+}
+function getCurrentTZTime(tzValue){
+  try{
+    const now=new Date();
+    return now.toLocaleTimeString('es-AR',{timeZone:tzValue,hour:'2-digit',minute:'2-digit',hour12:false})+
+      ' ('+now.toLocaleDateString('es-AR',{timeZone:tzValue,day:'2-digit',month:'short'})+')';
+  }catch{return'';}
+}
+function updateTZPreview(){
+  const tz=document.getElementById('tz-select')?.value;
+  const preview=document.getElementById('tz-preview');
+  if(!preview||!tz)return;
+  preview.innerHTML=`Hora actual allá: <strong>${getCurrentTZTime(tz)}</strong>`;
+}
+function toggleHoraField(){
+  const tipoId=document.getElementById('tipo-ausencia').value;
+  const tipo=getTipo(tipoId);
+  document.getElementById('hora-field').style.display=tipo.requiereHora?'block':'none';
+  const tzRow=document.getElementById('tz-row');
+  if(tzRow){
+    tzRow.style.display=tipo.requiereTZ?'grid':'none';
+    if(tipo.requiereTZ){buildTZSelect('tz-select','America/Argentina/Buenos_Aires');updateTZPreview();}
+  }
+}
+function updateDiasCounter(){
+  if(!currentUser)return;
+  const tipoId=document.getElementById('tipo-ausencia').value;
+  const tipo=getTipo(tipoId);
+  const max=getMaxDiasForUser(currentUser.id,tipoId);
+  const counter=document.getElementById('dias-counter');
+  if(!max){counter.style.display='none';return;}
+  counter.style.display='flex';
+  const usados=getDiasUsados(currentUser.id,tipoId,null);
+  const desde=document.getElementById('fecha-desde').value,hasta=document.getElementById('fecha-hasta').value;
+  const enForm=(desde&&hasta&&desde<=hasta)?countDias(desde,hasta):0;
+  const total=usados+enForm;
+  const pct=Math.min(100,(total/max)*100);
+  document.getElementById('dias-used').textContent=total;
+  document.getElementById('dias-label').textContent=`/ ${max} días usados este año`;
+  document.getElementById('dias-rest').textContent=`${Math.max(0,max-total)} disponibles`;
+  const bar=document.getElementById('dias-bar');
+  bar.style.width=pct+'%';
+  bar.style.background=total>max?'#D85A30':total===max?'#EF9F27':'var(--accent)';
+}
+function updatePreview(){
+  if(!currentUser||currentUser.role==='cc')return;
+  const tipoId=document.getElementById('tipo-ausencia').value;
+  const tipo=getTipo(tipoId);
+  const desde=document.getElementById('fecha-desde').value;
+  const hasta=document.getElementById('fecha-hasta').value;
+  const motivo=document.getElementById('motivo').value;
+  const hora=document.getElementById('hora-evento').value;
+  const tzSel=document.getElementById('tz-select');
+  const tzRow=document.getElementById('tz-row');
+  const tzVal=(tzRow&&tzRow.style.display!=='none'&&tzSel)?tzSel.value:null;
+  const tzLbl=tzVal?(TIMEZONES.find(t=>t.value===tzVal)||{label:tzVal}).label:'';
+  const sec=document.getElementById('email-preview-section');
+  if(!desde||!hasta){sec.innerHTML='';return;}
+  const horaStr=hora?' \u00b7 Hora: '+hora:'';
+  const tzStr=tzVal?'<br>\uD83C\uDF10 Trabajar\u00e1 desde: '+tzLbl+' (hora local all\u00e1: '+getCurrentTZTime(tzVal)+')':'';
+  const diasCount=countDias(desde,hasta);
+  sec.innerHTML='<div class="email-preview">'
+    +'<div class="ep-header"><i class="ti ti-mail" style="font-size:13px"></i> Vista previa del mail que se enviar\u00e1</div>'
+    +'<div class="ep-row"><span style="min-width:38px;flex-shrink:0">Para:</span><span>eugenia@notreal.tv</span></div>'
+    +'<div class="ep-row"><span style="min-width:38px;flex-shrink:0">CC:</span><span>producers@notreal.tv</span></div>'
+    +'<div class="ep-row"><span style="min-width:38px;flex-shrink:0">Asunto:</span><span>'+tipo.icon+' Solicitud de '+tipo.name+' \u2014 '+currentUser.name+'</span></div>'
+    +'<div class="ep-body">Hola Eugenia,<br><br>'
+    +currentUser.name+' solicita <strong>'+tipo.name+'</strong> del <strong>'+formatDate(desde)+'</strong> al <strong>'+formatDate(hasta)+'</strong>'
+    +' ('+diasCount+' d\u00eda'+(diasCount!==1?'s':'')+')'
+    +horaStr+tzStr+'.'
+    +(motivo?'<br><br>Motivo: '+motivo:'')
+    +'<br><br>Por favor revis\u00e1 la solicitud en la plataforma.</div>'
+    +'</div>';
+}
+function clearForm(){
+  if(document.getElementById('tipo-ausencia'))document.getElementById('tipo-ausencia').selectedIndex=0;
+  document.getElementById('motivo').value='';document.getElementById('hora-evento').value='';
+  document.getElementById('hora-field').style.display='none';
+  const tzRow=document.getElementById('tz-row');if(tzRow)tzRow.style.display='none';
+  const today=new Date().toISOString().split('T')[0];
+  document.getElementById('fecha-desde').value=today;document.getElementById('fecha-hasta').value=today;
+  document.getElementById('email-preview-section').innerHTML='';
+  updateDiasCounter();
+}
+function buildReqData(){
+  const tzSel=document.getElementById('tz-select');
+  const tzRow=document.getElementById('tz-row');
+  const tz=(tzRow&&tzRow.style.display!=='none'&&tzSel)?tzSel.value:null;
+  const tzLabel=tz?TIMEZONES.find(t=>t.value===tz)?.label||tz:null;
+  return{id:'req_'+Date.now(),userId:currentUser.id,userName:currentUser.name,userEmail:currentUser.email,
+    tipo:document.getElementById('tipo-ausencia').value,
+    desde:document.getElementById('fecha-desde').value,hasta:document.getElementById('fecha-hasta').value,
+    hora:document.getElementById('hora-evento').value||null,
+    timezone:tz,timezoneLabel:tzLabel,
+    motivo:document.getElementById('motivo').value,estado:'pendiente',
+    fechaSolicitud:new Date().toISOString().split('T')[0]};
+}
+function submitRequest(){
+  const desde=document.getElementById('fecha-desde').value,hasta=document.getElementById('fecha-hasta').value;
+  const tipoId=document.getElementById('tipo-ausencia').value;
+  if(!desde||!hasta){toast('Completá las fechas','#D85A30');return;}
+  if(desde>hasta){toast('La fecha desde debe ser anterior','#D85A30');return;}
+  const max=getMaxDiasForUser(currentUser.id,tipoId);
+  if(max>0){
+    const usados=getDiasUsados(currentUser.id,tipoId,null),nuevos=countDias(desde,hasta);
+    if(usados+nuevos>max){
+      pendingSubmitData=buildReqData();
+      const tipo=getTipo(tipoId);
+      document.getElementById('popup-dias-body').innerHTML=
+        `Esta solicitud suma <strong>${nuevos} días</strong> de ${tipo.name}. Ya usaste <strong>${usados}</strong> de tus ${max} días anuales.<br>Superás el límite por <strong>${usados+nuevos-max} día${usados+nuevos-max!==1?'s':''}</strong>.`;
+      openPopup('popup-dias');return;
+    }
+  }
+  doSubmit(buildReqData());
+}
+function submitForce(){closePopup('popup-dias');if(pendingSubmitData){doSubmit(pendingSubmitData);pendingSubmitData=null;}}
+function doSubmit(req){
+  const data=loadR();data.push(req);saveR(data);
+  const tipo=getTipo(req.tipo);
+  clearForm();
+  toast(`${tipo.icon} Solicitud enviada \u2014 Eugenia recibirá el mail (CC: producers@notreal.tv)`);
+  renderMyRequests();updateDiasCounter();
+}
+
+// ==========================================================
+// REQ CARD
+// ==========================================================
+function reqCard(r, mode){
+  // mode: 'mine' | 'hop' | 'rrhh'
+  const users=getUsers();const u=users.find(x=>x.id===r.userId)||{id:'x',name:r.userName||'?'};
+  const p=getPalette(u.id);const tipo=getTipo(r.tipo);
+  const dias=countDias(r.desde,r.hasta);
+  const horaStr=r.hora?` · <i class="ti ti-clock" style="font-size:11px"></i> ${r.hora}`:'';
+  // State display
+  let badgeCls,stateText;
+  if(r.estado==='rechazado'){badgeCls='badge-rej';stateText='Rechazado'+(r.rechazadoPor?` por ${r.rechazadoPorNombre||r.rechazadoPor}`:'');}
+  else if(r.estado==='aprobado'){badgeCls='badge-ok';stateText='\u2713 Aprobado por RRHH';}
+  else if(r.estado==='preaprobado'){badgeCls='badge-hop';stateText='\u2713 Preaprobado · Esperando RRHH';}
+  else{badgeCls='badge-pending';stateText='Pendiente preaprobación';}
+  // Action buttons
+  let actions='';
+  if(mode==='hop' && r.estado==='pendiente'){
+    actions=`<button class="btn-ok" onclick="preAprobar('${r.id}')"><i class="ti ti-check"></i> Preaporbar</button>
+             <button class="btn-rej" onclick="rechazar('${r.id}','hop')" title="Rechazar"><i class="ti ti-x"></i></button>`;
+  }else if(mode==='rrhh' && r.estado==='preaprobado'){
+    actions=`<button class="btn-ok" onclick="aprobarFinal('${r.id}')"><i class="ti ti-check-checks"></i> Aprobar</button>
+             <button class="btn-rej" onclick="rechazar('${r.id}','rrhh')" title="Rechazar"><i class="ti ti-x"></i></button>`;
+  }
+  return`<div class="req-card">
+    <div style="font-size:22px;width:36px;text-align:center;flex-shrink:0;padding-top:2px">${tipo.icon}</div>
+    <div class="req-info">
+      <div class="rname">${r.userName} <span style="font-weight:400;color:var(--text-secondary)">\u2014 ${tipo.name}</span></div>
+      <div class="rdates"><i class="ti ti-calendar" style="font-size:12px"></i> ${formatDate(r.desde)} \u2192 ${formatDate(r.hasta)} · ${dias} día${dias!==1?'s':''}${horaStr}</div>
+      ${r.timezone?`<div class="rdates" style="margin-top:2px">🌐 <span style="font-size:11px;background:#E6F6FB;color:#0B4F6C;padding:1px 6px;border-radius:4px">${r.timezoneLabel||r.timezone}</span> · Hora allá ahora: <strong>${getCurrentTZTime(r.timezone)}</strong></div>`:''}
+      ${r.motivo?`<div class="rnote"><i class="ti ti-message" style="font-size:11px"></i> ${r.motivo}</div>`:''}
+      <div class="remail-note"><i class="ti ti-mail" style="font-size:11px"></i> eugenia@notreal.tv · CC: producers@notreal.tv</div>
+    </div>
+    <div class="req-actions">
+      <span class="badge ${badgeCls}">${stateText}</span>
+      ${actions}
+    </div>
+  </div>`;
+}
+function renderMyRequests(){
+  const mine=loadR().filter(r=>r.userId===currentUser.id).reverse();
+  document.getElementById('my-requests-list').innerHTML=mine.length
+    ?mine.map(r=>reqCard(r,'mine')).join('')
+    :`<div class="empty-state"><i class="ti ti-inbox"></i>No tenés solicitudes aún</div>`;
+}
+
+// ── STEP 1: HOP preaprueba ──
+function preAprobar(id){
+  const data=loadR(),r=data.find(x=>x.id===id);
+  if(r){r.estado='preaprobado';r.preaprobadoPor='mserrano@notreal.tv';r.preaprobadoPorNombre='Mechi Serrano';r.preaprobadoFecha=new Date().toISOString().split('T')[0];}
+  saveR(data);toast('\u2713 Preaprobado \u2014 pasa a revisión final de RRHH');renderHOP();
+}
+// ── STEP 2: RRHH aprueba final ──
+function aprobarFinal(id){
+  const data=loadR(),r=data.find(x=>x.id===id);
+  if(r){r.estado='aprobado';r.aprobadoPor='eugenia@notreal.tv';r.aprobadoPorNombre='Eugenia García Montaldo';r.aprobadoFecha=new Date().toISOString().split('T')[0];}
+  saveR(data);toast('\u2713 Aprobación final confirmada');renderRRHH();
+}
+// ── Rechazo (cualquier etapa) ──
+function rechazar(id,quien){
+  const data=loadR(),r=data.find(x=>x.id===id);
+  if(r){r.estado='rechazado';r.rechazadoPor=quien==='hop'?'mserrano@notreal.tv':'eugenia@notreal.tv';r.rechazadoPorNombre=quien==='hop'?'Mechi Serrano':'Eugenia García Montaldo';}
+  saveR(data);toast('Solicitud rechazada','#D85A30');
+  if(quien==='hop')renderHOP();else renderRRHH();
+}
+
+// ── Render HOP panel ──
+function renderHOP(){
+  const data=loadR();
+  const hopPending=data.filter(r=>r.estado==='pendiente');
+  document.getElementById('hop-pending-list').innerHTML=hopPending.length
+    ?hopPending.map(r=>reqCard(r,'hop')).join('')
+    :`<div class="empty-state"><i class="ti ti-checks"></i>Sin solicitudes pendientes</div>`;
+  const fe=document.getElementById('hop-filter-estado')?.value||'';
+  let all=[...data].reverse();if(fe)all=all.filter(r=>r.estado===fe);
+  document.getElementById('hop-all-list').innerHTML=all.length?all.map(r=>reqCard(r,'hop')).join(''):`<div class="empty-state" style="padding:20px">Sin resultados</div>`;
+  document.getElementById('hop-metrics').innerHTML=`
+    <div class="metric"><div class="num">${data.length}</div><div class="lbl">Total</div></div>
+    <div class="metric"><div class="num">${hopPending.length}</div><div class="lbl">Pendientes</div></div>
+    <div class="metric"><div class="num">${data.filter(r=>r.estado==='preaprobado').length}</div><div class="lbl">Preaprobadas</div></div>
+    <div class="metric"><div class="num">${data.filter(r=>r.estado==='rechazado').length}</div><div class="lbl">Rechazadas</div></div>`;
+}
+function renderRRHH(){
+  const data=loadR();
+  const readyForFinal=data.filter(r=>r.estado==='preaprobado');
+  document.getElementById('pending-list').innerHTML=readyForFinal.length
+    ?readyForFinal.map(r=>reqCard(r,'rrhh')).join('')
+    :`<div class="empty-state"><i class="ti ti-checks"></i>Sin solicitudes listas para aprobación final</div>`;
+  const fe=document.getElementById('rrhh-filter-estado')?.value||'';
+  let all=[...data].reverse();if(fe)all=all.filter(r=>r.estado===fe);
+  document.getElementById('all-requests-list').innerHTML=all.length?all.map(r=>reqCard(r,'rrhh')).join(''):`<div class="empty-state" style="padding:20px">Sin resultados</div>`;
+  document.getElementById('rrhh-metrics').innerHTML=`
+    <div class="metric"><div class="num">${data.length}</div><div class="lbl">Total</div></div>
+    <div class="metric"><div class="num">${data.filter(r=>r.estado==='pendiente').length}</div><div class="lbl">Pendientes HOP</div></div>
+    <div class="metric"><div class="num">${readyForFinal.length}</div><div class="lbl">Para aprobar</div></div>
+    <div class="metric"><div class="num">${data.filter(r=>r.estado==='aprobado').length}</div><div class="lbl">Aprobadas</div></div>`;
+}
+
+// ==========================================================
+// CALENDARIO
+// ==========================================================
+function renderCalendar(){
+  const months=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  document.getElementById('cal-month-label').textContent=`${months[calMonth]} ${calYear}`;
+  const data=loadR();const ft=document.getElementById('cal-filter-tipo')?.value||'';const fe=document.getElementById('cal-filter-estado')?.value||'';
+  let reqs=data.filter(r=>r.estado==='aprobado'||r.estado==='pendiente'||r.estado==='preaprobado');
+  if(ft)reqs=reqs.filter(r=>r.tipo===ft);if(fe)reqs=reqs.filter(r=>r.estado===fe);
+  const firstDay=new Date(calYear,calMonth,1),lastDay=new Date(calYear,calMonth+1,0);
+  const startDow=(firstDay.getDay()+6)%7,today=new Date();
+  let html=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(d=>`<div class="cal-day-name">${d}</div>`).join('');
+  for(let i=0;i<startDow;i++){const pd=new Date(calYear,calMonth,1-startDow+i);html+=`<div class="cal-cell other-month"><div class="cal-num">${pd.getDate()}</div></div>`;}
+  for(let d=1;d<=lastDay.getDate();d++){
+    const ds=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isToday=today.getFullYear()===calYear&&today.getMonth()===calMonth&&today.getDate()===d;
+    const events=reqs.filter(r=>ds>=r.desde&&ds<=r.hasta);
+    const users=getUsers();
+    const evHtml=events.slice(0,3).map(r=>{
+      const isPending=r.estado==='pendiente';const isPreap=r.estado==='preaprobado';const tipo=getTipo(r.tipo);
+      const col=isPending?['#F5F5F5','#888']:isPreap?['#F9EEF9','#6B1A6B']:[tipo.bg,tipo.fg];
+      const u=users.find(x=>x.id===r.userId);
+      const border=isPending?'border:1px dashed #bbb;':isPreap?'border:1px dashed #6B1A6B;':'';
+      const stateLabel=isPending?'pendiente':isPreap?'preaprobado':'aprobado';
+      return`<div class="cal-event" style="background:${col[0]};color:${col[1]};${border}" title="${u?.name} \u2014 ${tipo.name} (${stateLabel})">
+        <span>${tipo.icon}</span>${getAv(u?.name||'?')}${r.hora?` ${r.hora}`:''}
+      </div>`;
+    }).join('');
+    const more=events.length>3?`<div style="font-size:9px;color:var(--text-secondary)">+${events.length-3}</div>`:'';
+    html+=`<div class="cal-cell${isToday?' today':''}"><div class="cal-num" style="${isToday?'color:var(--accent);font-weight:700':''}">${d}</div>${evHtml}${more}</div>`;
+  }
+  const rem=(7-((startDow+lastDay.getDate())%7))%7;
+  for(let i=1;i<=rem;i++)html+=`<div class="cal-cell other-month"><div class="cal-num">${i}</div></div>`;
+  document.getElementById('cal-grid').innerHTML=html;
+  // legend
+  document.getElementById('cal-legend').innerHTML=getTipos().map(t=>`<span><span class="legend-dot" style="background:${t.bg}"></span>${t.icon} ${t.name}${t.requiereTZ?' \uD83C\uDF10':''}</span>`).join('')+
+    `<span><span class="legend-dot" style="background:#F9EEF9;border:1px dashed #6B1A6B"></span>Preaprobado</span>`+
+    `<span><span class="legend-dot" style="background:#F5F5F5;border:1px dashed #aaa"></span>Pendiente</span>`;
+}
+function changeMonth(d){calMonth+=d;if(calMonth>11){calMonth=0;calYear++;}if(calMonth<0){calMonth=11;calYear--;}renderCalendar();}
+
+// ==========================================================
+// EQUIPO
+// ==========================================================
+function renderTeam(){
+  const data=loadR(),today=new Date().toISOString().split('T')[0];
+  document.getElementById('team-list').innerHTML=getUsers().map(u=>{
+    const p=getPalette(u.id),flag=LOC_FLAG[u.location]||'\uD83C\uDF0D';
+    const ausente=data.find(r=>r.userId===u.id&&r.estado==='aprobado'&&today>=r.desde&&today<=r.hasta);
+    const proxima=data.filter(r=>r.userId===u.id&&r.estado==='aprobado'&&r.desde>today).sort((a,b)=>a.desde.localeCompare(b.desde))[0];
+    const ta=ausente?getTipo(ausente.tipo):null;const tp=proxima?getTipo(proxima.tipo):null;
+    return`<div class="req-card">
+      <div class="av" style="background:${p.bg};color:${p.fg};width:36px;height:36px;font-size:12px;flex-shrink:0">${getAv(u.name)}</div>
+      <div class="req-info">
+        <div class="rname">${u.name} <span style="font-weight:400;font-size:12px;color:var(--text-secondary)">${flag} ${u.location||''}</span></div>
+        <div class="rdates" style="color:var(--text-tertiary);font-size:11px">${u.jobTitle||''}</div>
+        <div class="rdates" style="margin-top:3px">${ausente?`${ta?.icon||'\uD83D\uDCCB'} Ausente hasta ${formatDate(ausente.hasta)} — ${ta?.name||ausente.tipo}`:'\u2705 Presente hoy'}</div>
+        ${proxima?`<div class="rnote">Próxima: ${formatDate(proxima.desde)} ${tp?.icon||''}</div>`:''}
+      </div>
+      <span class="role-badge ${ROLE_BADGE[u.role]||'badge-emp'}">${ROLE_LABELS[u.role]||'Empleado'}</span>
+      <span class="badge ${ausente?'badge-pending':'badge-ok'}" style="margin-left:6px">${ausente?'Ausente':'Presente'}</span>
+    </div>`;
+  }).join('');
+}
+
+// ==========================================================
+// ADMIN PANEL
+// ==========================================================
+function switchAdminTab(id,btn){
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('admin-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='usuarios')renderUsersTable();
+  else if(id==='tipos')renderTiposTable();
+  else if(id==='dias')renderDiasConfig();
+  else if(id==='roles')renderRolesTable();
+}
+function renderAdmin(){
+  document.querySelectorAll('.admin-tab').forEach((b,i)=>b.classList.toggle('active',i===0));
+  document.querySelectorAll('.admin-section').forEach((s,i)=>s.classList.toggle('active',i===0));
+  renderUsersTable();
+}
+
+// ── Tabla usuarios ──
+function renderUsersTable(){
+  const users=getUsers();
+  document.getElementById('users-tbody').innerHTML=users.map(u=>{
+    const p=getPalette(u.id);const flag=LOC_FLAG[u.location]||'\uD83C\uDF0D';
+    return`<tr>
+      <td><div style="display:flex;align-items:center;gap:8px">
+        <div class="av" style="background:${p.bg};color:${p.fg};width:28px;height:28px;font-size:11px;flex-shrink:0">${getAv(u.name)}</div>
+        <span style="font-weight:500">${u.name}</span>
+      </div></td>
+      <td style="color:var(--text-secondary)">${u.email}</td>
+      <td style="color:var(--text-secondary);font-size:12px">${u.jobTitle||'\u2014'}</td>
+      <td>${flag} ${u.location||'\u2014'}</td>
+      <td><span class="role-badge ${ROLE_BADGE[u.role]||'badge-emp'}">${ROLE_LABELS[u.role]||'Empleado'}</span></td>
+      <td><div style="display:flex;gap:4px;justify-content:flex-end">
+        <button class="btn-icon" onclick="openUserModal('${u.id}')" title="Editar"><i class="ti ti-pencil"></i></button>
+        <button class="btn-icon" onclick="confirmDeleteUser('${u.id}')" title="Eliminar" style="color:#D85A30"><i class="ti ti-trash"></i></button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+function openUserModal(uid){
+  editingUserId=uid;
+  // Build role select dynamically
+  const rolesSel=document.getElementById('u-role');
+  rolesSel.innerHTML=getRoles().map(r=>`<option value="${r.id}">${r.label}</option>`).join('');
+  document.getElementById('modal-user-title').textContent=uid?'Editar usuario':'Nuevo usuario';
+  if(uid){
+    const u=getUsers().find(x=>x.id===uid);
+    document.getElementById('u-name').value=u.name||'';
+    document.getElementById('u-email').value=u.email||'';
+    document.getElementById('u-job').value=u.jobTitle||'';
+    document.getElementById('u-location').value=u.location||'Argentina';
+    document.getElementById('u-role').value=u.role||'empleado';
+    document.getElementById('u-id').value=u.id||'';
+    document.getElementById('u-id').disabled=true;
+  }else{
+    ['u-name','u-email','u-job'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('u-location').value='Argentina';
+    document.getElementById('u-role').value='empleado';
+    document.getElementById('u-id').value='';
+    document.getElementById('u-id').disabled=false;
+  }
+  openModal('modal-user');
+}
+function saveUser(){
+  const name=document.getElementById('u-name').value.trim();
+  const email=document.getElementById('u-email').value.trim();
+  const id=editingUserId||document.getElementById('u-id').value.trim().toLowerCase().replace(/\s+/g,'_');
+  if(!name||!email||!id){toast('Completá nombre, email e ID','#D85A30');return;}
+  const users=getUsers();
+  if(editingUserId){
+    const u=users.find(x=>x.id===editingUserId);
+    if(u){u.name=name;u.email=email;u.jobTitle=document.getElementById('u-job').value.trim();
+      u.location=document.getElementById('u-location').value;u.role=document.getElementById('u-role').value;}
+  }else{
+    if(users.find(x=>x.id===id)){toast('Ya existe un usuario con ese ID','#D85A30');return;}
+    users.push({id,name,email,jobTitle:document.getElementById('u-job').value.trim(),
+      location:document.getElementById('u-location').value,role:document.getElementById('u-role').value});
+  }
+  saveUsers(users);closeModal('modal-user');renderUsersTable();buildDropdownItems();
+  toast(editingUserId?'\u2713 Usuario actualizado':'\u2713 Usuario creado');
+}
+function confirmDeleteUser(uid){
+  const u=getUsers().find(x=>x.id===uid);
+  document.getElementById('popup-delete-title').textContent=`¿Eliminar a ${u?.name}?`;
+  document.getElementById('popup-delete-body').textContent='Se eliminará el usuario. Sus solicitudes existentes no se borrarán.';
+  document.getElementById('popup-delete-confirm').onclick=()=>{deleteUser(uid);closePopup('popup-delete');};
+  openPopup('popup-delete');
+}
+function deleteUser(uid){
+  const users=getUsers().filter(u=>u.id!==uid);
+  saveUsers(users);renderUsersTable();buildDropdownItems();toast('Usuario eliminado','#D85A30');
+}
+
+// ── Tabla tipos ──
+function renderTiposTable(){
+  const tipos=getTipos();
+  document.getElementById('tipos-tbody').innerHTML=tipos.map(t=>{
+    return`<tr>
+      <td style="font-size:20px">${t.icon}</td>
+      <td><strong>${t.name}</strong></td>
+      <td>${t.maxDias>0?t.maxDias+' días':'Sin límite'}</td>
+      <td>${t.requiereHora?'\u23F0':'\u2014'}</td>
+      <td>${t.requiereTZ?'\uD83C\uDF10':'\u2014'}</td>
+      <td>${t.syncGCal?'<span class="badge badge-ok">\uD83D\uDCC5</span>':'\u2014'}</td>
+      <td><span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:20px;font-size:12px;background:${t.bg};color:${t.fg}">${t.name}</span></td>
+      <td><div style="display:flex;gap:4px;justify-content:flex-end">
+        <button class="btn-icon" onclick="openTipoModal('${t.id}')" title="Editar"><i class="ti ti-pencil"></i></button>
+        <button class="btn-icon" onclick="confirmDeleteTipo('${t.id}')" title="Eliminar" style="color:#D85A30"><i class="ti ti-trash"></i></button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+function openTipoModal(tid){
+  editingTipoId=tid;
+  document.getElementById('modal-tipo-title').textContent=tid?'Editar tipo de ausencia':'Nuevo tipo de ausencia';
+  if(tid){
+    const t=getTipo(tid);
+    document.getElementById('t-name').value=t.name||'';
+    document.getElementById('t-icon').value=t.icon||'';
+    document.getElementById('t-bg').value=t.bg||'#EEEDFE';
+    document.getElementById('t-fg').value=t.fg||'#3C3489';
+    document.getElementById('t-maxdias').value=t.maxDias||0;
+    document.getElementById('t-requiere-hora').checked=!!t.requiereHora;
+    document.getElementById('t-requiere-tz').checked=!!t.requiereTZ;
+    document.getElementById('t-sync-gcal').checked=!!t.syncGCal;
+    document.getElementById('t-id').value=t.id||'';
+    document.getElementById('t-id').disabled=true;
+  }else{
+    ['t-name','t-icon','t-id'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('t-bg').value='#EEEDFE';document.getElementById('t-fg').value='#3C3489';
+    document.getElementById('t-maxdias').value='';
+    document.getElementById('t-requiere-hora').checked=false;
+    document.getElementById('t-requiere-tz').checked=false;
+    document.getElementById('t-sync-gcal').checked=false;
+    document.getElementById('t-id').disabled=false;
+  }
+  openModal('modal-tipo');
+}
+function saveTipo(){
+  const name=document.getElementById('t-name').value.trim();
+  const id=editingTipoId||document.getElementById('t-id').value.trim().toLowerCase().replace(/\s+/g,'_');
+  if(!name||!id){toast('Completá nombre e ID','#D85A30');return;}
+  const tipos=getTipos();
+  const entry={id,name,icon:document.getElementById('t-icon').value.trim()||'\uD83D\uDCCB',
+    bg:document.getElementById('t-bg').value,fg:document.getElementById('t-fg').value,
+    maxDias:parseInt(document.getElementById('t-maxdias').value)||0,
+    requiereHora:document.getElementById('t-requiere-hora').checked,
+    requiereTZ:document.getElementById('t-requiere-tz').checked,
+    syncGCal:document.getElementById('t-sync-gcal').checked};
+  if(editingTipoId){const i=tipos.findIndex(t=>t.id===editingTipoId);if(i>=0)tipos[i]=entry;}
+  else{if(tipos.find(t=>t.id===id)){toast('Ya existe un tipo con ese ID','#D85A30');return;}tipos.push(entry);}
+  saveTipos(tipos);closeModal('modal-tipo');renderTiposTable();buildTipoSelect();
+  toast(editingTipoId?'\u2713 Tipo actualizado':'\u2713 Tipo creado');
+}
+function confirmDeleteTipo(tid){
+  const t=getTipo(tid);
+  document.getElementById('popup-delete-title').textContent=`¿Eliminar "${t.name}"?`;
+  document.getElementById('popup-delete-body').textContent='Las solicitudes existentes de este tipo no se borrarán, pero no podrán crear nuevas.';
+  document.getElementById('popup-delete-confirm').onclick=()=>{deleteTipo(tid);closePopup('popup-delete');};
+  openPopup('popup-delete');
+}
+function deleteTipo(tid){
+  saveTipos(getTipos().filter(t=>t.id!==tid));renderTiposTable();buildTipoSelect();toast('Tipo eliminado','#D85A30');
+}
+
+// ── Días por usuario ──
+function renderDiasConfig(){
+  const users=getUsers(),tipos=getTipos(),cfg=loadDiasConfig();
+  document.getElementById('dias-por-usuario').innerHTML=users.map(u=>{
+    const p=getPalette(u.id);
+    const tiposHtml=tipos.filter(t=>t.maxDias>0).map(t=>{
+      const key=`${u.id}__${t.id}`;const val=cfg[key]!==undefined?cfg[key]:'';
+      return`<div class="dias-chip">
+        <span>${t.icon}</span>
+        <span style="color:var(--text-secondary)">${t.name}:</span>
+        <input type="number" min="0" max="365" value="${val}" placeholder="${t.maxDias}" data-key="${key}" style="width:44px"/>
+      </div>`;
+    }).join('');
+    return`<div class="dias-row">
+      <div class="av" style="background:${p.bg};color:${p.fg};width:34px;height:34px;font-size:12px">${getAv(u.name)}</div>
+      <div class="user-info"><div class="uname">${u.name}</div><div class="uemail">${u.email}</div></div>
+      <div class="dias-tipos">${tiposHtml}</div>
+    </div>`;
+  }).join('');
+}
+function saveDiasConfig(){
+  const cfg={};
+  document.querySelectorAll('.dias-chip input[data-key]').forEach(input=>{
+    const val=input.value.trim();
+    if(val!=='')cfg[input.dataset.key]=parseInt(val);
+  });
+  saveDiasConfigData(cfg);toast('\u2713 Límites de días guardados');
+}
+
+// ── Roles ──
+let editingRolId=null;
+const SYSTEM_ROLES=['admin','rrhh','hop','empleado'];
+function renderRolesTable(){
+  const roles=getRoles();
+  document.getElementById('roles-tbody').innerHTML=roles.map(r=>{
+    const isSystem=SYSTEM_ROLES.includes(r.id);
+    return`<tr>
+      <td><code style="font-size:12px;background:var(--bg-secondary);padding:2px 6px;border-radius:4px">${r.id}</code></td>
+      <td><strong>${r.label}</strong></td>
+      <td><span class="badge ${r.badge||'badge-emp'}">${r.label}</span></td>
+      <td style="font-size:12px;color:var(--text-secondary)">${r.id==='admin'?'Panel Admin + Aprobación final':r.id==='rrhh'?'Aprobación final RRHH':r.id==='hop'?'Preaprobación (1er paso)':r.id==='empleado'?'Carga de ausencias':'Personalizado'}</td>
+      <td><div style="display:flex;gap:4px;justify-content:flex-end">
+        <button class="btn-icon" onclick="openRolModal('${r.id}')" title="Editar"><i class="ti ti-pencil"></i></button>
+        ${!isSystem?`<button class="btn-icon" onclick="confirmDeleteRol('${r.id}')" style="color:#D85A30" title="Eliminar"><i class="ti ti-trash"></i></button>`:'<span style="width:28px"></span>'}
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+function openRolModal(rid){
+  editingRolId=rid;
+  const isSystem=rid&&SYSTEM_ROLES.includes(rid);
+  document.getElementById('modal-rol-title').textContent=rid?'Editar rol':'Nuevo rol';
+  if(rid){
+    const r=getRoles().find(x=>x.id===rid);
+    document.getElementById('r-id').value=r.id;document.getElementById('r-id').disabled=true;
+    document.getElementById('r-label').value=r.label;
+    document.getElementById('r-badge').value=r.badge||'badge-emp';
+  }else{
+    document.getElementById('r-id').value='';document.getElementById('r-id').disabled=false;
+    document.getElementById('r-label').value='';document.getElementById('r-badge').value='badge-emp';
+  }
+  openModal('modal-rol');
+}
+function saveRol(){
+  const label=document.getElementById('r-label').value.trim();
+  const id=editingRolId||document.getElementById('r-id').value.trim().toLowerCase().replace(/\s+/g,'_');
+  const badge=document.getElementById('r-badge').value;
+  if(!label||!id){toast('Completá etiqueta e ID','#D85A30');return;}
+  const roles=getRoles();
+  if(editingRolId){const r=roles.find(x=>x.id===editingRolId);if(r){r.label=label;r.badge=badge;}}
+  else{if(roles.find(r=>r.id===id)){toast('Ya existe un rol con ese ID','#D85A30');return;}roles.push({id,label,badge});}
+  saveRoles(roles);closeModal('modal-rol');renderRolesTable();
+  // Refresh role labels
+  Object.assign(ROLE_LABELS,Object.fromEntries(getRoles().map(r=>[r.id,r.label])));
+  Object.assign(ROLE_BADGE,Object.fromEntries(getRoles().map(r=>[r.id,r.badge])));
+  toast(editingRolId?'\u2713 Rol actualizado':'\u2713 Rol creado');
+}
+function confirmDeleteRol(rid){
+  const r=getRoles().find(x=>x.id===rid);
+  document.getElementById('popup-delete-title').textContent=`¿Eliminar rol "${r?.label}"?`;
+  document.getElementById('popup-delete-body').textContent='Los usuarios con este rol quedarán como Empleado.';
+  document.getElementById('popup-delete-confirm').onclick=()=>{deleteRol(rid);closePopup('popup-delete');};
+  openPopup('popup-delete');
+}
+function deleteRol(rid){
+  saveRoles(getRoles().filter(r=>r.id!==rid));
+  // Reassign users with this role to empleado
+  const users=getUsers();users.forEach(u=>{if(u.role===rid)u.role='empleado';});saveUsers(users);
+  renderRolesTable();renderUsersTable();buildDropdownItems();toast('Rol eliminado','#D85A30');
+}
+
+// ==========================================================
+// GOOGLE CALENDAR LINK
+function exportGCalLink(){
+  const data=loadR().filter(r=>r.estado==='aprobado');
+  const tipos=getTipos().filter(t=>t.syncGCal);
+  const syncIds=tipos.map(t=>t.id);
+  const gcalData=syncIds.length>0?data.filter(r=>syncIds.includes(r.tipo)):data;
+  if(!gcalData.length){toast('No hay eventos aprobados para sincronizar','#D85A30');return;}
+  // Build ICS specifically for "Viajes y OOO" calendar
+    let ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//notreal.tv//Viajes y OOO//ES\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Viajes y OOO\r\nX-WR-TIMEZONE:America/Argentina/Buenos_Aires\r\n';
+  gcalData.forEach(r=>{
+    const tipo=getTipo(r.tipo);
+    const tz=r.timezone||'America/Argentina/Buenos_Aires';
+    if(r.hora){
+      const ds=r.desde.replace(/-/g,'')+'T'+r.hora.replace(':','')+'00';
+      const de=r.hasta.replace(/-/g,'')+'T'+r.hora.replace(':','')+'00';
+      ics+=`BEGIN:VEVENT
+UID:ooo_${r.id}@notreal.tv
+SUMMARY:${tipo.icon} ${r.userName} \u2014 ${tipo.name}
+DTSTART;TZID=${tz}:${ds}
+DTEND;TZID=${tz}:${de}
+DESCRIPTION:${r.timezoneLabel?'\uD83D\uDCCD '+r.timezoneLabel+'\n':''}${r.motivo||''}
+LOCATION:${r.timezoneLabel||''}
+ORGANIZER:MAILTO:eugenia@notreal.tv
+STATUS:CONFIRMED
+X-GOOGLE-CALENDAR-NAME:Viajes y OOO
+END:VEVENT
+`;
+    }else{
+      const ds=r.desde.replace(/-/g,'');
+      const de=new Date(r.hasta);de.setDate(de.getDate()+1);
+      const deStr=de.toISOString().split('T')[0].replace(/-/g,'');
+      ics+=`BEGIN:VEVENT
+UID:ooo_${r.id}@notreal.tv
+SUMMARY:${tipo.icon} ${r.userName} \u2014 ${tipo.name}
+DTSTART;VALUE=DATE:${ds}
+DTEND;VALUE=DATE:${deStr}
+DESCRIPTION:${r.timezoneLabel?'\uD83D\uDCCD '+r.timezoneLabel+'\n':''}${r.motivo||''}
+LOCATION:${r.timezoneLabel||''}
+ORGANIZER:MAILTO:eugenia@notreal.tv
+STATUS:CONFIRMED
+X-GOOGLE-CALENDAR-NAME:Viajes y OOO
+END:VEVENT
+`;
+    }
+  });
+  ics+='END:VCALENDAR';
+  const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='viajes_y_ooo.ics';a.click();
+  setTimeout(()=>{
+    // Open Google Calendar import page
+    window.open('https://calendar.google.com/calendar/r/settings/export','_blank');
+  },800);
+  toast('\u2713 Archivo "Viajes y OOO" descargado \u2014 Google Calendar se abre para importarlo');
+}
+
+// ==========================================================
+// EXPORT
+// ==========================================================
+function exportCSV(){
+  const data=loadR();if(!data.length){toast('No hay datos para exportar','#D85A30');return;}
+  const estados={pendiente:'Pendiente',preaprobado:'Preaprobado (HOP)',aprobado:'Aprobado por RRHH',rechazado:'Rechazado'};
+  const rows=[['Empleado','Email','Tipo','Desde','Hasta','Hora','Zona Horaria','Días','Motivo','Estado','Fecha solicitud','Aprobado por']];
+  data.forEach(r=>{const tipo=getTipo(r.tipo);const dias=countDias(r.desde,r.hasta);
+    rows.push([r.userName,r.userEmail||'',tipo.name,r.desde,r.hasta,r.hora||'',r.timezoneLabel||'',dias,r.motivo||'',estados[r.estado]||r.estado,r.fechaSolicitud||'',r.aprobadoPor||'']);});
+  const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
+  a.download='ausencias_notreal_'+new Date().toISOString().split('T')[0]+'.csv';a.click();
+  toast('\u2713 CSV descargado');
+}
+function exportICS(){
+  const aprobadas=loadR().filter(r=>r.estado==='aprobado');
+  if(!aprobadas.length){toast('No hay ausencias aprobadas para exportar','#D85A30');return;}
+  let ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//AusenciasNotreal//ES\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Ausencias notreal.tv\r\n';
+  aprobadas.forEach(r=>{const tipo=getTipo(r.tipo);
+    if(r.hora){
+      const ds=r.desde.replace(/-/g,'')+'T'+r.hora.replace(':','')+'00';
+      const de=r.hasta.replace(/-/g,'')+'T'+r.hora.replace(':','')+'00';
+      ics+=`BEGIN:VEVENT\r\nUID:aus_${r.id}@notreal.tv\r\nSUMMARY:${tipo.icon} ${r.userName} \u2014 ${tipo.name}\r\nDTSTART:${ds}\r\nDTEND:${de}\r\nDESCRIPTION:${r.motivo||''}\r\nORGANIZER:MAILTO:eugenia@notreal.tv\r\nSTATUS:CONFIRMED\r\nEND:VEVENT\r\n`;
+    }else{
+      const ds=r.desde.replace(/-/g,'');const de=new Date(r.hasta);de.setDate(de.getDate()+1);
+      const deStr=de.toISOString().split('T')[0].replace(/-/g,'');
+      ics+=`BEGIN:VEVENT\r\nUID:aus_${r.id}@notreal.tv\r\nSUMMARY:${tipo.icon} ${r.userName} \u2014 ${tipo.name}\r\nDTSTART;VALUE=DATE:${ds}\r\nDTEND;VALUE=DATE:${deStr}\r\nDESCRIPTION:${r.motivo||''}\r\nORGANIZER:MAILTO:eugenia@notreal.tv\r\nSTATUS:CONFIRMED\r\nEND:VEVENT\r\n`;
+    }
+  });
+  ics+='END:VCALENDAR';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
+  a.download='ausencias_notreal.ics';a.click();toast('\u2713 .ics descargado');
+}
+
+// ==========================================================
+// INIT
+// ==========================================================
+function resetStorage(){
+  // Clear only user/config data, keep requests
+  const requests = localStorage.getItem('ausencias_notreal_v2');
+  localStorage.clear();
+  if(requests) localStorage.setItem('ausencias_notreal_v2', requests);
+  location.reload();
+}
+
+// ── INIT ──
+// Always force-sync DEFAULT_USERS_CLEAN on load so new users appear
+(function syncDefaultUsers(){
+  const stored = localStorage.getItem('ausencias_users_v1');
+  if(!stored){
+    // First load — set defaults
+    localStorage.setItem('ausencias_users_v1', JSON.stringify(DEFAULT_USERS_CLEAN));
+    return;
+  }
+  try {
+    const existing = JSON.parse(stored);
+    let changed = false;
+    // Role migration map for old IDs
+    const roleMigration={'empleado':'creative','admin':'rrhh'};
+    DEFAULT_USERS_CLEAN.forEach(def => {
+      const found = existing.find(u => u.id === def.id);
+      if(!found){ existing.push(def); changed = true; }
+      else {
+        if(found.email !== def.email){ found.email = def.email; changed = true; }
+        if(found.jobTitle !== def.jobTitle){ found.jobTitle = def.jobTitle; changed = true; }
+        if(found.location !== def.location){ found.location = def.location; changed = true; }
+        // Migrate old role IDs to new ones
+        if(roleMigration[found.role]){ found.role=roleMigration[found.role]; changed=true; }
+        // Force-sync role from defaults
+        else if(found.role !== def.role){ found.role=def.role; changed=true; }
+      }
+    });
+    if(changed) localStorage.setItem('ausencias_users_v1', JSON.stringify(existing));
+  } catch(e) {
+    localStorage.setItem('ausencias_users_v1', JSON.stringify(DEFAULT_USERS_CLEAN));
+  }
+})();
+
+// Sync default roles labels (force update so new labels show immediately)
+(function syncDefaultRoles(){
+  try{
+    const stored=localStorage.getItem('ausencias_roles_v1');
+    if(!stored){localStorage.setItem('ausencias_roles_v1',JSON.stringify(DEFAULT_ROLES));return;}
+    const existing=JSON.parse(stored);
+    let changed=false;
+    DEFAULT_ROLES.forEach(def=>{
+      const found=existing.find(r=>r.id===def.id);
+      if(!found){existing.push(def);changed=true;}
+      // Always sync label from defaults for system roles
+      else if(['production','creative','ecd','hop','rrhh','coo'].includes(def.id)&&found.label!==def.label){
+        found.label=def.label;changed=true;
+      }
+    });
+    if(changed)localStorage.setItem('ausencias_roles_v1',JSON.stringify(existing));
+  }catch(e){localStorage.setItem('ausencias_roles_v1',JSON.stringify(DEFAULT_ROLES));}
+})();
+
+// Also sync default tipos
+(function syncDefaultTipos(){
+  const stored = localStorage.getItem('ausencias_tipos_v1');
+  if(!stored){
+    localStorage.setItem('ausencias_tipos_v1', JSON.stringify(DEFAULT_TIPOS));
+    return;
+  }
+  try {
+    const existing = JSON.parse(stored);
+    let changed = false;
+    DEFAULT_TIPOS.forEach(def => {
+      const found=existing.find(t => t.id === def.id);
+      if(!found){ existing.push(def); changed = true; }
+      // Force-sync name for medico -> Salud
+      else if(found.name==='Médico / Enfermedad'||found.name==='Medico / Enfermedad'){
+        found.name='Salud'; changed=true;
+      }
+    });
+    if(changed) localStorage.setItem('ausencias_tipos_v1', JSON.stringify(existing));
+  } catch(e) {
+    localStorage.setItem('ausencias_tipos_v1', JSON.stringify(DEFAULT_TIPOS));
+  }
+})();
+
+buildDropdownItems();
+</script>
+</body>
+</html>
